@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+---
+
+        <div class="hero">
+            <div class="heroLeft">
+                {% if heroUpperHeading %}
+                <h2>{{ heroUpperHeading }}</h2>
+                {% endif %}
+                <h1>{{ title }}</h1>
+                <h3>{{ subheading }}</h3>
+                {% if heroBtn %}
+                <a class="btnHero">{{heroBtn}}</a>
+                {% endif %}
+            </div>
+            <div class="heroRight">
+                <p>wip - this is temporary</p>
+                {% block heroRight %}{% endblock %}
+            </div>
+        </div>
+
+        <div class="content">
+            {{ content | safe }}
+        </div>
+
+        <div class="donate">
+            <h2>Donate</h2>
+            <p>Statement about how you utilitse donations.</p>
+            <p>
+                Statement about how this model allows you to provide the best possible 
+                tutoring you can at an affordable price. It lets you pay tutors while allowing
+                you to serve those who cannot afford it, and providing a better deal for
+                those who can
+            </p>
+            <p>work in progress. stripe donations to come later.</p>
+            <div class="btnBar">
+                <a>Donate</a>
+                <a>Other ways to give</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footerLeft">
+                <p>Give and Grow Logo Goes Here</p>
+                <p>Copyright information goes here</p>
+            </div>
+            <div class="footerRight">
+                <a>PLI Policy</a>
+                <a>Safeguarding Policy</a>
+                <a>Risk Assessment</a>
+                <a>Privacy Policy</a>
+                <a>Terms & Conditions</a>
+                <a>Cookie Policy</a>
+                <a>Contact</a>
+            </div>
+        </footer>
+        
+        <script src="" async defer></script>

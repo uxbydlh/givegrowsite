@@ -61,10 +61,10 @@ export default async function(eleventyConfig) {
 		outputPath: "/feed/feed.xml",
 		stylesheet: "pretty-atom-feed.xsl",
 		templateData: {
-			eleventyNavigation: {
-				key: "Feed",
-				order: 4
-			}
+			//eleventyNavigation: {
+			//	key: "Feed",
+			//	order: 4
+			//} Temporarily removing post feed from Eleventy Navigation
 		},
 		collection: {
 			name: "posts",
