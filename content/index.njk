@@ -5,6 +5,7 @@ const eleventyNavigation = {
 };
 
 const numberOfLatestPostsToShow = 3;
+const latestNewsToShow = 4;
 
 const heroUpperHeading = "Give & Grow CIC";
 const title = 'We help students overcome the assistance "blind spot".';
@@ -54,6 +55,11 @@ const studentBtns = [
 		btnLink: "#wip"
 	},
 ];
+
+const newsBtn = {
+	btnText: "View More",
+	btnLink: "#wip"
+};
 ---
 
 <div class="Cards3" id="Model">
@@ -88,6 +94,15 @@ const studentBtns = [
 
 <div class="" id="News">
 	<h1>News</h1>
+
+	{% set newsCount = collections.news | length %}
+	{% set latestNewsCount = newsCount | min(latestNewsToShow) %}
+
+	{% set newsList = collections.news | head(-1 * latestNewsToShow) %}
+	{% set newsListCounter = newsCount %}
+	{% include "newslist.njk" %}
+
+	<a href="{{newBtn.btnLink}}">{{newsBtn.btnText}}</a>
 </div>
 
 {% set postsCount = collections.posts | length %}
