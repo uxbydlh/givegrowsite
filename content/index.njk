@@ -5,16 +5,12 @@ const eleventyNavigation = {
 };
 
 const numberOfLatestPostsToShow = 3;
----
 
-<div class="hero">
-	<h2>Give & Grow CIC</h2>
-	<h1>
-		We help students overcome the assistance "blind spot".
-	</h1>
-	<h3>Lorem Ipsum Dolor is the beginning of some standardised typesetting text.</h3>
-	<a class="button">Find Out More <i>Some Icon</i></a>
-</div>
+const heroUpperHeading = "Give & Grow CIC";
+const title = 'We help students overcome the assistance "blind spot".';
+const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful."
+const heroBtn = "Find out more";
+---
 
 {% set postsCount = collections.posts | length %}
 {% set latestPostsCount = postsCount | min(numberOfLatestPostsToShow) %}
