@@ -1,0 +1,14 @@
+---js
+const eleventyNavigation = {
+	key: "Contact Us",
+	order: 6
+};
+
+const title = "Contact Us";
+const subheading = "Lorem Ipsum Dolor. Replace this with something meaningful for the Contact Us page.";
+const heroBtn = "Check Our FAQ";
+---
+<h1>Archive</h1>
+
+{% set postslist = collections.posts %}
+{% include "postslist.njk" %}

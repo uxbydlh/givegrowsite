@@ -10,7 +10,30 @@ const heroUpperHeading = "Give & Grow CIC";
 const title = 'We help students overcome the assistance "blind spot".';
 const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful."
 const heroBtn = "Find out more";
+
+const modelStatement = "Statement about how this model allows tou to provide the best possible tutoring you can at an affordable price. It lets you pay tutors while allowing you to serve those who cannot afford it, while also providing a better deal for those who can.";
+const modelCards = {
+	card1: {
+		head: "Circular Funding Model",
+		subhead: "CFM Lorem Ipsum Dolor"
+	},
+	card2: {
+		head: "Tutors get Experience",
+		subhead: "TGE Lorem Ipsum Dolor"
+	},
+	card3: {
+		head: "No One Falls Through",
+		subhead: "NOFT Lorem Ipsum Dolor"
+	}	
+};
 ---
+
+<div class="Cards3" id="Model">
+	<h1>How Does it Work?</h1>
+	<p>{{modelStatement}}</p>
+	
+</div>
+
 
 {% set postsCount = collections.posts | length %}
 {% set latestPostsCount = postsCount | min(numberOfLatestPostsToShow) %}
