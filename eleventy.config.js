@@ -6,6 +6,10 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 import pluginFilters from "./_config/filters.js";
 
+//replaced requires with imports
+import striptags from "striptags";
+import markdownIt from "markdown-it";
+
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
 	// Drafts, see also _data/eleventyDataSchema.js
@@ -114,6 +118,17 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addShortcode("currentBuildDate", () => {
 		return (new Date()).toISOString();
 	});
+	
+	//Shortcode for excerpts
+	eleventyConfig.addShortcode("excerpt", (article) => extractExcerpt(article));
+	
+
+	//Parsing markdown excerpts for preview
+	eleventyConfig.setFrontMatterParsingOptions({ excerpt: true });
+	// Add a markdown "md" filter for the excerpts
+	eleventyConfig.addFilter("md", function (content = "") {
+		return markdownIt({ html: true }).render(content);
+	});
 
 	// Features to make your build faster (when you need them)
 
@@ -162,3 +177,28 @@ export const config = {
 
 	// pathPrefix: "/",
 };
+
+/**
+ * EXCERPT EXTRACTION FUNCTION
+ * Picks excerpts out of md files to fit
+ * given criteria
+ */
+function extractExcerpt(article) {
+  if (!article.hasOwnProperty("templateContent")) {
+    console.warn(
+      'Failed to extract excerpt: Document has no property "templateContent".'
+    );
+    return null;
+  }
+
+  let excerpt = null;
+  const content = article.templateContent;
+
+  excerpt = striptags(content)
+    .substring(0, 140) // Cap at 200 characters
+    .replace(/^\\s+|\\s+$|\\s+(?=\\s)/g, "")
+    .trim()
+    .concat("...");
+  return excerpt;
+};
+

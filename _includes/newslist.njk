@@ -9,6 +9,9 @@
             <time class="newsList-date" datetime="{{ article.date | htmlDateString }}">
                 {{ article.date | readableDate("LLLL yyyy")}}
             </time>
+            <p>
+                {% excerpt article %}
+            </p>
         </li>
     {%- endfor %}
 </ol>

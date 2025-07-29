@@ -1,8 +1,5 @@
 ---
-layout: ../layouts/base.njk
 title: Article One Title
-date: 2025-05-01
-tags: news
 ---
 
 ## What is Lorem Ipsum?

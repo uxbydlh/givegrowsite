@@ -56,6 +56,10 @@ const studentBtns = [
 	},
 ];
 
+const eleventyImport = {
+	collections: ["news"]
+};
+
 const newsBtn = {
 	btnText: "View More",
 	btnLink: "#wip"
@@ -102,7 +106,7 @@ const newsBtn = {
 	{% set newsListCounter = newsCount %}
 	{% include "newslist.njk" %}
 
-	<a href="{{newBtn.btnLink}}">{{newsBtn.btnText}}</a>
+	<a href="{{newsBtn.btnLink}}">{{newsBtn.btnText}}</a>
 </div>
 
 {% set postsCount = collections.posts | length %}
