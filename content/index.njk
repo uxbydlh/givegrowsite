@@ -11,29 +11,84 @@ const title = 'We help students overcome the assistance "blind spot".';
 const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful."
 const heroBtn = "Find out more";
 
-const modelStatement = "Statement about how this model allows tou to provide the best possible tutoring you can at an affordable price. It lets you pay tutors while allowing you to serve those who cannot afford it, while also providing a better deal for those who can.";
-const modelCards = {
-	card1: {
+//HOW DOES IT WORK
+
+const modelStatement = "Statement about how this model allows you to provide the best possible tutoring you can at an affordable price. It lets you pay tutors while allowing you to serve those who cannot afford it, while also providing a better deal for those who can.";
+const modelCards = [
+	{
 		head: "Circular Funding Model",
 		subhead: "CFM Lorem Ipsum Dolor"
 	},
-	card2: {
+	{
 		head: "Tutors get Experience",
 		subhead: "TGE Lorem Ipsum Dolor"
 	},
-	card3: {
+	{
 		head: "No One Falls Through",
 		subhead: "NOFT Lorem Ipsum Dolor"
 	}	
-};
+];
+
+//TUTORS AND STUDENTS
+
+const tutorTitle = "Tutors placeholder title";
+const tutorBold = "Bolded statement about tutoring - do they make any money? Explain how this works for them";
+const tutorPara = "Statement about tutoring - do they make any money? Explain how this works for them."
+const tutorBtns = [
+	{
+		btnText: "Join us",
+		btnLink: "#wip"
+	},
+];
+
+const studentTitle = "Students succeed here";
+const studentBold = "Bolded statement about how you serve students of all budgets - no one turned away model";
+const studentPara = "Statement about how you serve students of all budgets - no one turned away model.";
+const studentBtns = [
+	{
+		btnText: "Apply now",
+		btnLink: "#wip"
+	},
+	{
+		btnText: "Book a session",
+		btnLink: "#wip"
+	},
+];
 ---
 
 <div class="Cards3" id="Model">
 	<h1>How Does it Work?</h1>
 	<p>{{modelStatement}}</p>
-	
+	<ul class="CardList">
+		{% for card in modelCards %}
+			<li>{{ card.head }} : {{ card.subhead }}</li>
+		{% endfor %}
+	</ul>
 </div>
 
+<div class="" id="TutorsStudents">
+	<div>
+		<h2>{{tutorTitle}}</h2>
+		<b>{{tutorBold}}</b>
+		<p>{{tutorPara}}</p>
+		{% for btn in tutorBtns %}
+			<a href="{{btn.btnLink}}">{{btn.btnText}}</a>
+		{% endfor %}
+	</div>
+	<hr>
+	<div>
+		<h2>{{studentTitle}}</h2>
+		<b>{{studentBold}}</b>
+		<p>{{studentPara}}</p>
+		{% for btn in studentBtns %}
+			<a href="{{btn.btnLink}}">{{btn.btnText}}</a>
+		{% endfor %}
+	</div>
+</div>
+
+<div class="" id="News">
+	<h1>News</h1>
+</div>
 
 {% set postsCount = collections.posts | length %}
 {% set latestPostsCount = postsCount | min(numberOfLatestPostsToShow) %}
