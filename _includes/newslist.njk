@@ -1,10 +1,8 @@
-<ol reversed class="newsList" style="--newsList-index: {{ (newsListCounter or newsList.length) + 1 }}">
+<ul reversed class="newsList">
     {%- for article in newsList | reverse %}
         <li class="newsList-item{% if article.url == url %} newsList-item-active{% endif %}">
             <a href="{{ article.url }}" class="newsLink-link">
-                {% if article.data.title %}
-                    {{article.data.title}}
-                {% endif %}
+                {% if article.data.title %}{{ article.data.title }}{% else %}<code>{{ article.url }}</code>{% endif %}
             </a>
             <time class="newsList-date" datetime="{{ article.date | htmlDateString }}">
                 {{ article.date | readableDate("LLLL yyyy")}}
@@ -14,4 +12,4 @@
             </p>
         </li>
     {%- endfor %}
-</ol>
+</ul>
