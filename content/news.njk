@@ -1,0 +1,22 @@
+---js
+const eleventyNavigation = {
+	key: "News",
+	order: 5
+};
+
+const title = "News & Insights";
+const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful."
+
+const eleventyImport = {
+	collections: ["news"]
+};
+---
+
+
+<div class="" id="News">
+	{% set newsCount = collections. news | length %}
+	{% set latestNewsCount = newsCount %}
+	{% set newsList = collections.news %}
+	{% set newsListCounter = newsCount %}
+	{% include "newslist.njk" %}
+</div>
