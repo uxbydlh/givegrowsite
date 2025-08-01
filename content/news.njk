@@ -5,18 +5,28 @@ const eleventyNavigation = {
 };
 
 const title = "News & Insights";
-const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful."
+const subheading = "Lorem Ipsum Dolor. Replace this text with something meaningful.";
 
-const eleventyImport = {
-	collections: ["news"]
+var pagination = {
+	data: "collections.news",
+	size: 2,
+	alias: "news"
 };
+
 ---
 
 
 <div class="" id="News">
-	{% set newsCount = collections. news | length %}
-	{% set latestNewsCount = newsCount %}
-	{% set newsList = collections.news %}
-	{% set newsListCounter = newsCount %}
-	{% include "newslist.njk" %}
+	<ol>
+		{%  for article in news %}
+			<li>
+				<a href="{{article.url}}">{{article.data.title}}</a>
+			</li>
+		{% endfor %}
+	</ol>
+
+	{% if pagination.href.previous %}<a href="{{pagination.href.previous}}">Back</a>{% endif %}
+
+	{% if pagination.href.next %}<a href={{pagination.href.next}}>Next</a>{% endif %}
+
 </div>
