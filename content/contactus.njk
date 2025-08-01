@@ -7,8 +7,88 @@ const eleventyNavigation = {
 const title = "Contact Us";
 const subheading = "Lorem Ipsum Dolor. Replace this with something meaningful for the Contact Us page.";
 const heroBtn = "Check Our FAQ";
----
-<h1>Archive</h1>
 
-{% set postslist = collections.posts %}
-{% include "postslist.njk" %}
+const FAQs = [
+	{
+		id: "faq1",
+		question: "Question One",
+		answer: "Answer One",
+	},
+	{
+		id: "faq2",
+		question: "Question Two",
+		answer: "Answer Two",
+	},
+	{
+		id: "faq3",
+		question: "Question Three",
+		answer: "Answer Three",
+	},
+	{
+		id: "faq4",
+		question: "Question Four",
+		answer: "Answer Four",
+	}
+];
+---
+<div>
+	<h2>Contact Us</h2>	
+	<!--from https://web3forms.com/ -->
+	<form action="https://api.web3forms.com/submit" method="POST">
+
+		<!-- Replace with your Access Key -->
+		<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+
+		<!-- Form Inputs. Each input must have a name="" attribute -->
+		<label for="input-name">Name (Required)</label><br>
+		<input type="text" name="name" id="input-name" required><br>
+		<label for="input-email">Email (Required)</label><br>
+		<input type="email" name="email" id="input-email" required><br>
+		<label for="input-message">Message (Required)</label><br>
+		<textarea name="message" id="input-message" required></textarea><br>
+
+		<!--Consent checkbox-->
+		<label for="input-consent">Consent</label><br>
+		<div>
+			<input type="checkbox" name="consent" id="input-consent" required>
+			<p>
+				Please check this box to consent to your data being stored in line with 
+				the guidelines set out in our <a>Privacy Policy</a>
+			</p>
+		</div>
+
+		<!-- Honeypot Spam Protection -->
+		<input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+		<!-- Custom Confirmation / Success Page -->
+		<!-- <input type="hidden" name="redirect" value="https://mywebsite.com/thanks.html"> -->
+
+		<button type="submit">Submit Form</button>
+
+	</form>
+</div>
+
+<div class="FAQ">
+	<h2> Frequently Asked Questions </h2>
+	{% for faq in FAQs%}
+		<div class="expand-box" id="{{faq.id}}">
+			<h3>{{faq.question}}</h3>
+			<p>{{faq.answer}}</p>
+		</div>
+	{% endfor %}
+</div>
+
+<div class="Contact Information">
+	<h1> Contact Information </h1>
+
+	<div>
+		<h4>Phone</h4>
+		<p>Lorem Ipsum<p>
+		
+		<h4>Email</h4>
+		<p>Lorem Ipsum</p>
+
+		<h4>Anything else.</h4>
+		<p>Lorem Ipsum</p>
+	</div>
+</div>
