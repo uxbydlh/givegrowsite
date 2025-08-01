@@ -1,5 +1,6 @@
 ---
 title: Article Five Title
+categories: ['dev', 'astro']
 ---
 
 ## What is Lorem Ipsum?

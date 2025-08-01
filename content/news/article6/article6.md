@@ -1,5 +1,6 @@
 ---
 title: Article Six Title
+categories: ['dev']
 ---
 
 ## What is Lorem Ipsum?

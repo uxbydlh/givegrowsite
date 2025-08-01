@@ -1,5 +1,6 @@
 ---
 title: Article Two Title
+categories: ['travel', 'photography']
 ---
 
 ## What is Lorem Ipsum?

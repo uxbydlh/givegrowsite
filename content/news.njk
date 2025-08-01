@@ -17,6 +17,13 @@ var pagination = {
 
 
 <div class="" id="News">
+
+	<ul>
+		{% for category in collections.categories %}
+		<li><a href="/news/{{category.slug}}"> {{category.title}} </a></li>
+		{% endfor %}
+	</ul>
+
 	<ol>
 		{%  for article in news %}
 			<li>
@@ -28,5 +35,4 @@ var pagination = {
 	{% if pagination.href.previous %}<a href="{{pagination.href.previous}}">Back</a>{% endif %}
 
 	{% if pagination.href.next %}<a href={{pagination.href.next}}>Next</a>{% endif %}
-
 </div>

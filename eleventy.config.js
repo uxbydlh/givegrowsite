@@ -10,6 +10,9 @@ import pluginFilters from "./_config/filters.js";
 import striptags from "striptags";
 import markdownIt from "markdown-it";
 
+//dynamic categories plugin from bryan robinson
+import dynamicCategories from "eleventy-plugin-dynamic-categories";
+
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
 	// Drafts, see also _data/eleventyDataSchema.js
@@ -128,6 +131,13 @@ export default async function(eleventyConfig) {
 	// Add a markdown "md" filter for the excerpts
 	eleventyConfig.addFilter("md", function (content = "") {
 		return markdownIt({ html: true }).render(content);
+	});
+
+	//Dynamic categories plugin
+	eleventyConfig.addPlugin(dynamicCategories, {
+		categoryVar: 'categories',
+		itemsCollection: 'news',
+		perPageCount: 2
 	});
 
 	// Features to make your build faster (when you need them)

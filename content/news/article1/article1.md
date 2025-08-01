@@ -1,5 +1,6 @@
 ---
 title: Article One Title
+categories: ['dev', 'javascript', 'html', 'multi word category']
 ---
 
 ## What is Lorem Ipsum?
