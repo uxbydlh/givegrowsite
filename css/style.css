@@ -88,13 +88,137 @@ li {
 	line-height: 1.5;
 }
 
-a[href] {
+.link-inline {
 	color: var(--text-colour-link);
 }
-a[href]:visited {
+.link-inline:visited {
 	color: var(--text-colour-link-visited);
 }
-a[href]:hover,
-a[href]:active {
+.link-inline:hover,
+link-inline:active {
 	color: var(--text-colour-link-active);
+}
+
+/*Icons*/
+i {
+    font-size: 1rem;
+}
+
+.bi-arrow-right-short {
+    font-size: x-large;
+}
+
+/*Buttons*/
+
+.btn-group {
+    display: flex;
+    gap: 16px;
+}
+
+.button {
+    display: flex;
+    padding: 12px 20px;
+    gap: 8px;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 60px;
+
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--colour-bg-button);
+    color: var(--text-colour-body-light);   
+}
+.btn-primary:hover {
+    background-color: var(--colour-bg-dark);
+}
+
+.btn-secondary {
+    background-color: var(--colour-bg-light);
+}
+.btn-secondary:hover {
+    background-color: #E6C6ED;
+}
+
+main,
+footer {
+    padding: 1rem;
+}
+main :first-child {
+    margin-top: 0;
+}
+
+/*Header Stuff*/
+header {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1em;
+
+    background-color: var(--colour-bg-nav);
+}
+
+header .btn-group {
+    justify-content: flex-end;
+}
+
+/* Nav */
+nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0 0;
+}
+
+.nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: .5em 1em;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.nav-item {
+    display: inline-block;
+    font-weight: bold;
+}
+.nav-item a[href]:not(:hover) {
+    text-decoration: none;
+}
+.nav a[href][aria-current="page"] {
+    text-decoration: underline;
+}
+
+/*Header Navigation links*/
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
 }
