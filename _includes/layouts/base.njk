@@ -6,6 +6,7 @@
 		<title>{{ title or metadata.title }}</title>
 		<meta name="description" content="{{ description or metadata.description }}">
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Onest|Unbounded">
 
 		{#- Uncomment this if you’d like folks to know that you used Eleventy to build your site!  #}
 		{#- <meta name="generator" content="{{ eleventy.generator }}"> #}
@@ -25,7 +26,7 @@
 		<style>/* This is an arbitrary CSS string added to the bundle */</style>
 
 		{#- Add the contents of a file to the bundle #}
-		<style>{% include "css/index.css" %}</style>
+		<style>{% include "css/style.css" %}</style>
 
 		{#- Or you can add from node_modules #}
 		{# <style>{% include "node_modules/something.css" %}</style> #}
@@ -57,9 +58,9 @@
 		</header>
 
 		<main id="main">
-			<heading-anchors>
+			<!-- <heading-anchors> -->
 				{{ content | safe }}
-			</heading-anchors>
+			<!-- </heading-anchors> } -->
 		</main>
 
 		<footer>

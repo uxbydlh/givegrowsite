@@ -1,0 +1,100 @@
+:root {
+    --font-family: Onest, sans-serif;
+    --font-family-header: Unbounded, sans-serif;
+
+    --colour-bg-nav: #DADEFF;
+    --colour-bg-dark: #403BAC;
+    --colour-bg-light: #FFF9F5;
+    --colour-bg-violet: #E6C6ED;
+    --colour-bg-blue: #DADEFF;
+    --colour-bg-button: #554EE6;
+
+    --colour-head-light: #FFF9F5;
+    --colour-head-mid: #403BAC;
+    --colour-head-dark: #120F50;
+
+    --text-colour-body: #120F50;
+    --text-colour-body-light: #FFFFFF;
+    --text-colour-link: #403BAC;
+    --text-colour-link-visited: #403BAC;
+    --text-colour-link-active: #554EE6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+html,
+body {
+    padding: 0;
+    margin: 0 auto;
+    font-family: var(--font-family);
+    color: var(--text-colour-body);
+    background-color: (--colour-bg-light);
+}
+
+html {
+    overflow-y: scroll;
+}
+
+body {
+    max-width: 75em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img{
+  max-width: 100%;
+}
+img[width][height] {
+  height: auto;
+}
+img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-colour-link);
+}
+a[href]:visited {
+	color: var(--text-colour-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-colour-link-active);
+}
