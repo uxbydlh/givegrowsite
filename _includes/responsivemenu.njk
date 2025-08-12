@@ -80,7 +80,7 @@
 
             <div class="nav__menu" id="nav-menu">
                <ul class="nav__list">
-                                    
+
                   {%- for entry in navPages -%}{{ renderNavListItem(entry)}}{%- endfor -%}
 
                </ul>
@@ -89,6 +89,6 @@
       </header>
 
       <!--=============== MAIN JS ===============-->
-      <script src="js/main.js"></script>
+      <script>{% include "js/main.js"%}</script>
    </body>
 </html>
