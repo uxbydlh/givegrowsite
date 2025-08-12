@@ -29,90 +29,60 @@
             </div>
 
             <!--=============== NAV MENU ===============-->
+
+            {##- TOP LEVEL NAVIGATION #}
+            {#- Attempting to add Eleventy Navigation to the template via a macro-#}
+                  {% set navPages = collections.all | eleventyNavigation %}
+                  {% macro renderNavListItem(entry) -%}
+                  {#- Check if the page has any sub-pages for list rendering-#}
+                     <li {%if entry.children.length%} class="dropdown__item" {%endif%} >
+                        {#- If the page has sub-pages, render it as a dropdown menu -#}
+                        {%- if entry.children.length -%}
+                        <div class="nav__link">
+                           <a href="{{ entry.url }}" class="nav__link" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                              {{entry.title }} <i class="ri-arrow-down-s-line dropdown__arrow"></i>
+                           </a>
+                        </div>
+                        <ul class="dropdown__menu">
+                           {%- for child in entry.children %}{{ renderDropdownItem(child) }}{% endfor -%} 
+                        </ul>
+                        {#- Otherwise, render as a regular link-#}
+                        {%- else -%}
+                        <a href="{{ entry.url }}" class="nav__link" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                           {{ entry.title }} 
+                        </a>
+                        {%- endif -%}
+                     </li>
+                  {%- endmacro %}
+
+                  {##- SUB MENU NAVIGATION LEVEL DEPTH 1#}
+                  {% macro renderDropdownItem(entry) -%}
+                  {#- Check if the page has any sub-pages for list rendering-#}
+                     <li {%if entry.children.length%} class="dropdown__subitem" {%endif%} >
+                        {#- If the page has sub-pages, render it as a dropdown menu -#}
+                        {%- if entry.children.length -%}
+                        <div class="dropdown__link">
+                           <a href="{{ entry.url }}" class="nav__link" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                              {{entry.title }} <i class="ri-add-line dropdown__add"></i>
+                           </a>
+                        </div>
+                        <ul class="dropdown__submenu">
+                           {%- for child in entry.children %}{{ renderDropdownItem(child) }}{% endfor -%} 
+                        </ul>
+                        {#- Otherwise, render as a regular link-#}
+                        {%- else -%}
+                        <a href="{{ entry.url }}" class="dropdown__sublink" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                           {{ entry.title }} 
+                        </a>
+                        {%- endif -%}
+                     </li>
+                  {%- endmacro%}
+
             <div class="nav__menu" id="nav-menu">
                <ul class="nav__list">
-                  <li><a href="#" class="nav__link">Home</a></li>
+                                    
+                  {%- for entry in navPages -%}{{ renderNavListItem(entry)}}{%- endfor -%}
 
-                  <li><a href="#" class="nav__link">Company</a></li>
-
-                  <!--=============== DROPDOWN 1 ===============-->
-                  <li class="dropdown__item">
-                     <div class="nav__link">
-                        Analytics <i class="ri-arrow-down-s-line dropdown__arrow"></i>
-                     </div>
-
-                     <ul class="dropdown__menu">
-                        <li>
-                           <a href="#" class="dropdown__link">
-                              <i class="ri-pie-chart-line"></i> Overview
-                           </a>                          
-                        </li>
-
-                        <li>
-                           <a href="#" class="dropdown__link">
-                              <i class="ri-arrow-up-down-line"></i> Transactions
-                           </a>
-                        </li>
-
-                        <!--=============== DROPDOWN SUBMENU ===============-->
-                        <li class="dropdown__subitem">
-                           <div class="dropdown__link">
-                              <i class="ri-bar-chart-line"></i> Reports <i class="ri-add-line dropdown__add"></i>
-                           </div>
-
-                           <ul class="dropdown__submenu">
-                              <li>
-                                 <a href="#" class="dropdown__sublink">
-                                    <i class="ri-file-list-line"></i> Documents
-                                 </a>
-                              </li>
-      
-                              <li>
-                                 <a href="#" class="dropdown__sublink">
-                                    <i class="ri-cash-line"></i> Payments
-                                 </a>
-                              </li>
-      
-                              <li>
-                                 <a href="#" class="dropdown__sublink">
-                                    <i class="ri-refund-2-line"></i> Refunds
-                                 </a>
-                              </li>
-                           </ul>
-                        </li>
-                     </ul>
-                  </li>
-                  
-                  <li><a href="#" class="nav__link">Products</a></li>
-
-                  <!--=============== DROPDOWN 2 ===============-->
-                  <li class="dropdown__item">
-                     <div class="nav__link">
-                        Users <i class="ri-arrow-down-s-line dropdown__arrow"></i>
-                     </div>
-
-                     <ul class="dropdown__menu">
-                        <li>
-                           <a href="#" class="dropdown__link">
-                              <i class="ri-user-line"></i> Profiles
-                           </a>                          
-                        </li>
-
-                        <li>
-                           <a href="#" class="dropdown__link">
-                              <i class="ri-lock-line"></i> Accounts
-                           </a>
-                        </li>
-
-                        <li>
-                           <a href="#" class="dropdown__link">
-                              <i class="ri-message-3-line"></i> Messages
-                           </a>
-                        </li>
-                     </ul>
-                  </li>
-
-                  <li><a href="#" class="nav__link">Contact</a></li>
                </ul>
             </div>
          </nav>
