@@ -148,7 +148,7 @@ a {
     overflow: auto;
     pointer-events: none;
     opacity: 0;
-    transition: top .4s, opacity .3s;
+    /*transition: top .4s, opacity .3s;*/
   }
   .nav__menu::-webkit-scrollbar {
     width: 0;
@@ -331,7 +331,7 @@ a {
     top: 6rem;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .3s, top .3s;
+    /*transition: opacity .3s, top .3s;*/
   }
 
   .dropdown__link, 
