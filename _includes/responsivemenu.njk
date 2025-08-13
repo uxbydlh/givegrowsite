@@ -39,9 +39,10 @@
                         {#- If the page has sub-pages, render it as a dropdown menu -#}
                         {%- if entry.children.length -%}
                         <div class="nav__link">
-                           <a href="{{ entry.url }}" class="nav__link" {% if entry.url == page.url %} aria-current="page"{% endif %} >
-                              {{entry.title }} <i class="ri-arrow-down-s-line dropdown__arrow"></i>
+                           <a href="{{ entry.url }}" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                              {{entry.title }} 
                            </a>
+                           <i class="ri-arrow-down-s-line dropdown__arrow"></i>
                         </div>
                         <ul class="dropdown__menu">
                            {%- for child in entry.children %}{{ renderDropdownItem(child) }}{% endfor -%} 
@@ -62,9 +63,10 @@
                         {#- If the page has sub-pages, render it as a dropdown menu -#}
                         {%- if entry.children.length -%}
                         <div class="dropdown__link">
-                           <a href="{{ entry.url }}" class="nav__link" {% if entry.url == page.url %} aria-current="page"{% endif %} >
-                              {{entry.title }} <i class="ri-add-line dropdown__add"></i>
+                           <a href="{{ entry.url }}" {% if entry.url == page.url %} aria-current="page"{% endif %} >
+                              {{entry.title }} 
                            </a>
+                           <i class="ri-add-line dropdown__add"></i>
                         </div>
                         <ul class="dropdown__submenu">
                            {%- for child in entry.children %}{{ renderDropdownItem(child) }}{% endfor -%} 

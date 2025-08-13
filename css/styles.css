@@ -80,7 +80,6 @@ a {
   left: 0;
   width: 100%;
   background-color: var(--violet-colour);
-  box-shadow: 0 2px 16px hsla(220, 32%, 8%, .3);
   z-index: var(--z-fixed);
 }
 
@@ -155,7 +154,7 @@ a {
     width: 0;
   }
   .nav__list {
-    background-color: var(--black-color);
+    background-color: var(--violet-colour);
     padding-top: 1rem;
   }
 }
@@ -170,12 +169,21 @@ a {
   transition: background-color .3s;
 }
 
+.nav__link a {
+  color: var(--text-dark-colour);
+}
+
 .nav a[href][aria-current="page"] {
   text-decoration: underline;
 }
 
 .nav__link:hover {
-  background-color: var(--black-color-light);
+  background-color: var(--bright-violet-colour);
+  color: var(--text-light-colour);
+}
+
+.nav__link:hover a{
+  color: var(--text-light-colour);
 }
 
 /* Show menu */
@@ -209,13 +217,18 @@ a {
 .dropdown__link, 
 .dropdown__sublink {
   padding: 1.25rem 1.25rem 1.25rem 2.5rem;
-  color: var(--white-color);
+  color: var(--text-dark-colour);
   background-color: var(--violet-colour);
   display: flex;
   align-items: center;
   column-gap: .5rem;
   font-weight: var(--font-semi-bold);
   transition: background-color .3s;
+}
+
+.dropdown__link a,
+.dropdown__sublink a {
+  color: var(--text-dark-colour);
 }
 
 .dropdown__link i, 
@@ -227,6 +240,11 @@ a {
 .dropdown__link:hover, 
 .dropdown__sublink:hover {
   background-color: var(--bright-violet-colour);
+  color: var(--text-light-colour);
+}
+
+.dropdown__link:hover a, 
+.dropdown__sublink:hover a{
   color: var(--text-light-colour);
 }
 
@@ -245,7 +263,7 @@ a {
 }
 
 /* Rotate dropdown icon */
-.dropdown__item:hover .dropdown__arrow {
+.nav__link:hover .dropdown__arrow {
   transform: rotate(180deg);
 }
 
