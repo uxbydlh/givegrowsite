@@ -237,16 +237,47 @@ a {
   font-weight: initial;
 }
 
-.dropdown__link:hover, 
-.dropdown__sublink:hover {
-  background-color: var(--bright-violet-colour);
-  color: var(--text-light-colour);
+/*HOVER: transition only at desktop sizes*/
+@media screen and (min-width: 1118px) {
+  /*Show dropdown menu & submenu */
+  /* Show dropdown menu & submenu */
+  .dropdown__item:hover .dropdown__menu, 
+  .dropdown__subitem:hover > .dropdown__submenu {
+    max-height: 1000px;
+    transition: max-height .4s ease-in;
+  }
+
+  /* Rotate dropdown icon */
+  .nav__link:hover .dropdown__arrow {
+    transform: rotate(180deg);
+  }
 }
 
-.dropdown__link:hover a, 
-.dropdown__sublink:hover a{
-  color: var(--text-light-colour);
+@media screen and (max-width: 1118px) {
+  /*Show dropdown menu & submenu ON CLICK - NOT HOVER*/
+  .dropdown__item.show-sub .dropdown__menu,
+  .dropdown__subitem.show-sub > .dropdown__submenu {
+    max-height: 1000px;
+    transition: max-height .4s ease-in;
+  }
+
+  /*Rotate icon when clicked*/
+  .dropdown__item.show-sub .dropdown__arrow,
+  .dropdown__subitem.show-sub .subdropdown__arrow {
+    transform: rotate(180deg);
+  }
 }
+
+.dropdown__link:hover, 
+  .dropdown__sublink:hover {
+    background-color: var(--bright-violet-colour);
+    color: var(--text-light-colour);
+  }
+
+  .dropdown__link:hover a, 
+  .dropdown__sublink:hover a{
+    color: var(--text-light-colour);
+  }
 
 .dropdown__menu, 
 .dropdown__submenu {
@@ -255,17 +286,7 @@ a {
   transition: max-height .4s ease-out;
 }
 
-/* Show dropdown menu & submenu */
-.dropdown__item:hover .dropdown__menu, 
-.dropdown__subitem:hover > .dropdown__submenu {
-  max-height: 1000px;
-  transition: max-height .4s ease-in;
-}
 
-/* Rotate dropdown icon */
-.nav__link:hover .dropdown__arrow {
-  transform: rotate(180deg);
-}
 
 /*=============== DROPDOWN SUBMENU ===============*/
 .dropdown__add {
