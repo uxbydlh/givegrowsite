@@ -18,7 +18,6 @@
   --black-color: hsl(220, 24%, 12%);
   --black-color-light: hsl(220, 24%, 15%);
   --black-color-lighten: hsl(220, 20%, 18%);
-  --white-colour: #fff;
 
   /*========== Font and typography ==========*/
   /*.5rem = 8px | 1rem = 16px ...*/
@@ -69,8 +68,41 @@ a {
 
 /*=============== REUSABLE CSS CLASSES ===============*/
 .container {
-  max-width: 1120px;
-  margin-inline: 1.5rem;
+  margin-inline: 2.5rem;
+}
+
+/**Buttons**/
+
+.btn {
+  display: flex;
+  padding: 12px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 60px;
+}
+
+.btn.primary {
+  background-color: var(--bright-purple-colour);
+  color: var(--text-light-colour);
+}
+.btn.primary:hover {
+  background-color: var(--bright-violet-colour);
+}
+
+.btn.secondary {
+  background-color: var(--white-colour);
+  color: var(--text-dark-colour);
+}
+.btn.secondary:hover {
+  outline: 2px solid var(--bright-violet-colour);
+  color: var(--bright-purple-colour);
+}
+
+.nav__buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 /*=============== HEADER ===============*/
@@ -319,7 +351,7 @@ a {
 /* For large devices */
 @media screen and (min-width: 1118px) {
   .container {
-    margin-inline: auto;
+    /*margin-inline: auto;*/
   }
 
   .nav {
