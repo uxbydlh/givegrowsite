@@ -102,12 +102,19 @@ a {
 }
 
 .nav__logo {
+  height: 90%;
   display: inline-flex;
   align-items: center;
   column-gap: .25rem;
   font-weight: var(--font-semi-bold);
   /* Color highlighting when pressed on mobile devices */
   /*-webkit-tap-highlight-color: transparent;*/
+}
+
+.nav__logo picture,
+.nav__logo picture img {
+  height: 100%;
+  width: auto;
 }
 
 .nav__logo i {
