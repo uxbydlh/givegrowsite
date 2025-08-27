@@ -18,11 +18,12 @@ var pagination = {
 
 <div class="" id="News">
 
-	<ul>
+	<select id='go_to'>
+		<option value="" disabled selected>Select</option>
 		{% for category in collections.categories %}
-		<li><a href="/news/{{category.slug}}"> {{category.title}} </a></li>
+		<option value="/news/{{category.slug}}">{{category.title}}</option>
 		{% endfor %}
-	</ul>
+	</select>
 
 	<ol>
 		{%  for article in news %}
@@ -36,3 +37,6 @@ var pagination = {
 
 	{% if pagination.href.next %}<a href={{pagination.href.next}}>Next</a>{% endif %}
 </div>
+
+
+<script>{% include "js/dropdown.js" %}</script>
