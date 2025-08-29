@@ -1,15 +1,106 @@
-document.getElementById('go_to').addEventListener("change", goToPageAndResetDefault)
+document.addEventListener("DOMContentLoaded", () => {
+	const customSelects = document.querySelectorAll(".custom-select");
 
-function fix_selector(evt){
-		var go_to = document.getElementById('go_to');
-		go_to.selectedIndex = 0; //reset to the default value before leaving the current page
-	};
+	customSelects.forEach((customSelect) => {
+		const selectButton = customSelect.querySelector(".select-button");
+		const dropdown = customSelect.querySelector(".select-dropdown");
+		const options = dropdown.querySelectorAll("li");
+		const selectedValue = selectButton.querySelector(".selected-value");
 
-window.addEventListener("pagehide", fix_selector, false);
+		let focusedIndex = -1;
 
-function goToPageAndResetDefault() {
-		var go_to = document.getElementById('go_to');
-		var go_to_page = go_to.value;
-		go_to.selectedIndex = 0; //reset to default value before leaving current page
-		window.open(go_to_page, "_top");
-	}
+		const toggleDropdown = (expand = null) => {
+			const isOpen = expand !== null ? expand : dropdown.classList.contains("hidden");
+			dropdown.classList.toggle("hidden", !isOpen);
+			selectButton.setAttribute("aria-expanded", isOpen);
+
+			if (isOpen) {
+				focusedIndex = [...options].findIndex((option) =>
+					option.classList.contains("selected")
+				);
+				focusedIndex = focusedIndex === -1 ? 0 : focusedIndex;
+				updateFocus();
+			} else {
+				focusedIndex = -1;
+				selectButton.focus();
+			}
+		};
+
+		const updateFocus = () => {
+			options.forEach((option, index) => {
+				if (option) {
+					option.setAttribute("tabindex", index === focusedIndex ? "0" : "-1");
+					if (index === focusedIndex) {
+						option.focus();
+					}
+				}
+			});
+		};
+
+		const handleOptionSelect = (option) => {
+			options.forEach((opt) => 
+				opt.classList.remove("selected")
+			);
+			option.classList.add("selected");
+			selectedValue.textContent = option.textContent.trim(); //Update selected value
+
+			/* NOTE: NOT IN USE. REMOVE IF BREAKS. */
+			if (option.dataset.value == "clear") {
+				//Reset to the default value
+				selectedValue.textContent = "Select Category";
+				options.forEach((opt) =>
+					opt.classList.remove("selected")
+				);
+				return;
+			}
+		};
+
+		options.forEach((option) => {
+			option.addEventListener("click", () => {
+				handleOptionSelect(option);
+				toggleDropdown(false);
+			});
+		});
+
+		selectButton.addEventListener("click", () => {
+			toggleDropdown();
+		});
+
+		selectButton.addEventListener("keydown", (event) => {
+			if(event.key == "ArrowDown") {
+				event.preventDefault();
+				toggleDropdown(true);
+			} else if (event.key === "Escape") {
+				toggleDropdown(false);
+			}
+		});
+
+		dropdown.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowDown") {
+				event.preventDefault();
+				focusedIndex = (focusedIndex + 1) % options.length;
+				updateFocus();
+			}
+			else if (event.key === "ArrowUp") {
+				event.preventDefault();
+				focusedIndex = (focusedIndex - 1 + options.length) % options.length;
+				updateFocus();
+			}
+			else if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				handleOptionSelect(options[focusedIndex]);
+				toggleDropdown(false);
+			}
+			else if (event.key === "Escape") {
+				toggleDropdown(false);
+			}
+		});
+
+		document.addEventListener("click", (event) => {
+			const isOutsideClick = ! customSelect.contains(event.target);
+			if(isOutsideClick) { 
+				toggleDropdown(false);
+			}
+		});
+	});
+});

@@ -30,6 +30,23 @@ var pagination = {
 		<i class="ri-arrow-down-s-line"></i>
 	</div>
 
+	<div class="custom-select">
+		<button id="selector-button" class="select-button" role="combobox"
+		aria-label="select button" aria-haspopup="listbox" aria-expanded="false"
+		aria-controls="select-dropdown">
+			<span class="selected-value">
+				Select Category
+			</span>
+			<i class="ri-arrow-down-s-line dropdown-arrow"></i>
+		</button>
+		<ul class="select-dropdown hidden" role="listbox" id="select-dropdown"
+		aria-labelledby="selector-button">
+			{% for category in collections.categories %}
+			<li value="/news/{{category.slug}}">{{category.title}}</li>
+			{% endfor %}
+		</ul>
+	</div>
+
 	<ol>
 		{%  for article in news %}
 			<li>
