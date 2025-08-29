@@ -18,18 +18,6 @@ var pagination = {
 
 <div class="" id="News">
 
-	<div class="selector">
-		<select id='go_to'>
-			<div class="selector-options">
-				<option value="" disabled selected style="display: none">Select</option>
-				{% for category in collections.categories %}
-				<option value="/news/{{category.slug}}">{{category.title}}</option>
-				{% endfor %}
-			</div>
-		</select>
-		<i class="ri-arrow-down-s-line"></i>
-	</div>
-
 	<div class="custom-select">
 		<button id="selector-button" class="select-button" role="combobox"
 		aria-label="select button" aria-haspopup="listbox" aria-expanded="false"
@@ -39,12 +27,14 @@ var pagination = {
 			</span>
 			<i class="ri-arrow-down-s-line dropdown-arrow"></i>
 		</button>
-		<ul class="select-dropdown hidden" role="listbox" id="select-dropdown"
-		aria-labelledby="selector-button">
-			{% for category in collections.categories %}
-			<li value="/news/{{category.slug}}">{{category.title}}</li>
-			{% endfor %}
-		</ul>
+		<div class="select-dropdown-wrapper">
+			<ul class="select-dropdown hidden" role="listbox" id="select-dropdown"
+			aria-labelledby="selector-button">
+				{% for category in collections.categories %}
+				<a href="/news/{{category.slug}}"><li value="/news/{{category.slug}}">{{category.title}}</li></a>
+				{% endfor %}
+			</ul>
+		</div>
 	</div>
 
 	<ol>
