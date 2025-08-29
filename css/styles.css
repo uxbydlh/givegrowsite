@@ -43,23 +43,38 @@
 }
 
 /*=============== BASE ===============*/
+/*#region base*/
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
 
+html,
 body {
+  padding: 0;
+	margin: 0 auto;
+
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
   color: var(--text-dark-colour);
   background-color: var(--white-color);
+}
+html {
+  overflow-y: scroll;
+}
+body {
+  /*max-width: 80em;*/
 }
 
 ul {
   list-style: none;
   /* Color highlighting when pressed on mobile devices */
   /*-webkit-tap-highlight-color: transparent;*/
+}
+
+ol {
+  list-style: none;
 }
 
 /*Remove link styling - re-add this for inline text*/
@@ -81,9 +96,141 @@ a:hover {
   color: var(--text-dark-colour);
 }
 
+h1 {
+  font-family: var(--header-font);
+  font-weight: 700;
+}
+
+main{
+  padding-top: var(--header-height);
+}
+main:first-child {
+  margin-top: 0;
+}
+
+
+/*#endregion base*/
+
 /*=============== REUSABLE CSS CLASSES ===============*/
+/*#region reusable classes*/
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
 .container {
   margin-inline: 2.5rem;
+}
+
+/*#region Hero*/
+.hero {
+  /*Layout*/
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 1rem;
+  /*Style*/
+  background: var(--bright-purple-colour);
+  color: var(--text-light-colour);
+}
+
+.heroLeft,
+.heroRight {
+  flex-grow: 1;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: 50%;
+  padding: 2.5rem;
+  gap: 1rem;
+}
+
+.heroRight{
+  display: flex;
+  align-items: end;
+  width: 50%;
+  padding-right: 2.5rem;
+}
+.heroRight img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  height: fit-content;
+  vertical-align: bottom;
+}
+
+/* Hero for mobile devices */
+@media screen and (max-width: 1118px) {
+  .hero {
+    /*Layout*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 0.5rem;
+    /*Style*/
+    background: var(--bright-purple-colour);
+    color: var(--text-light-colour);
+  }
+  .heroLeft,
+  .heroRight {
+    width: 100%;
+  }
+  .heroLeft {
+    padding-bottom: 0;
+  }
+  .heroRight {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .heroRight img{
+    max-height: 300px;
+  }
+}
+
+/*#endregion Hero*/
+
+.content,
+.donate,
+footer {
+  padding: 1rem;
 }
 
 /**Buttons**/
@@ -119,6 +266,7 @@ a:hover {
   align-items: center;
   gap: 16px;
 }
+/*#endregion reusable classes*/
 
 /*=============== HEADER ===============*/
 .header {
@@ -402,6 +550,11 @@ a:hover {
 @media screen and (min-width: 1118px) {
   .container {
     /*margin-inline: auto;*/
+  }
+
+  /*Main must be padded to account for difference in nav height*/
+  main{
+    padding-top: calc(var(--header-height) + 2rem);
   }
 
   .nav {
