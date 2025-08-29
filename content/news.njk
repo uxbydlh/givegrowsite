@@ -18,12 +18,17 @@ var pagination = {
 
 <div class="" id="News">
 
-	<select id='go_to'>
-		<option value="" disabled selected>Select</option>
-		{% for category in collections.categories %}
-		<option value="/news/{{category.slug}}">{{category.title}}</option>
-		{% endfor %}
-	</select>
+	<div class="selector">
+		<select id='go_to'>
+			<div class="selector-options">
+				<option value="" disabled selected style="display: none">Select</option>
+				{% for category in collections.categories %}
+				<option value="/news/{{category.slug}}">{{category.title}}</option>
+				{% endfor %}
+			</div>
+		</select>
+		<i class="ri-arrow-down-s-line"></i>
+	</div>
 
 	<ol>
 		{%  for article in news %}
