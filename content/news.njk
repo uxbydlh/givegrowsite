@@ -17,9 +17,8 @@ var pagination = {
 
 ---
 
-<div class="" id="News">
-
-	<section class="centre top">
+<section class="body" id="News">
+	<div class="centre top">
 		<h3 id="select-title">Category</h3>
 		<div class="custom-select" aria-labelledby="select-title">
 			<button id="selector-button" class="select-button" role="combobox"
@@ -39,22 +38,21 @@ var pagination = {
 				</ul>
 			</div>
 		</div>
-	</section>
+	</div>
 
-	<ol>
+	<ol class="article-list">
 		{%  for article in news %}
 			<li class="article-card">
-				<a href="{{article.url}}">
+				<a href="{{article.url}}" class="article-card-link">
 					{% if article.data.thumbnail %}
 						<img src='{{article.data.thumbnail.src}}' alt='{{article.data.thumbnail.alt}}'>
-						<p>hello</p>
 					{% else %}
 						<img src="../assets/images/GiveGrowLogo.svg" alt="No article thumbnail image available">
 					{% endif %}
 					<div>
 						<h3>{{article.data.title}}</h3>
 						<p>{{article.data.subheading}}</p>
-						<button>Read More<i class="ri-arrow-right-line"></i></button>
+						<button class="btn transparent">Read More<i class="ri-arrow-right-line"></i></button>
 					</div>
 				</a>
 			</li>
