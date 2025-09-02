@@ -853,5 +853,38 @@ footer {
   padding-bottom: 1rem;
 }
 
+@media screen and (max-width: 1200px) {
+    .article-list {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .article-card {
+    border-right: 2px solid var(--bright-purple-colour);
+  }
+
+  .article-card .article-card-link {
+    flex-direction: column;
+  }
+
+  .article-card picture {
+    min-width: 220px;
+    border-bottom: 2px solid var(--bright-purple-colour);
+    border-right: none;
+  }
+
+  .article-card :first-child div {
+    max-width: 300px;
+    align-self: stretch;
+    padding-left: 1rem;
+  }
+}
+
 /*#endregion News*/
 
