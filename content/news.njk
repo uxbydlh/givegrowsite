@@ -11,7 +11,7 @@ const heroImageAlt = "Two young students read a newspaper together on a staircas
 
 var pagination = {
 	data: "collections.news",
-	size: 4,
+	size: 2,
 	alias: "news"
 };
 
@@ -59,9 +59,12 @@ var pagination = {
 		{% endfor %}
 	</ol>
 
-	{% if pagination.href.previous %}<a href="{{pagination.href.previous}}">Back</a>{% endif %}
+	<div class="pagination">
+		{% if pagination.href.previous %}<a href="{{pagination.href.previous}}" class="btn primary icon"><i class="ri-arrow-left-line"></i></a>{% endif %}
 
-	{% if pagination.href.next %}<a href={{pagination.href.next}}>Next</a>{% endif %}
+		{% if pagination.href.next %}<a href={{pagination.href.next}} class="btn primary icon"><i class="ri-arrow-right-line"></i></a>{% endif %}
+	</div>
+
 </section>
 
 

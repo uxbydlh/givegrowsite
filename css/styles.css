@@ -58,7 +58,7 @@ body {
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
   color: var(--text-dark-colour);
-  background-color: var(--white-color);
+  background-color: var(--white-colour);
 }
 html {
   overflow-y: scroll;
@@ -264,6 +264,16 @@ footer {
   padding: 1rem;
 }
 
+/*#region Pagination*/
+
+.pagination {
+  display: flex;
+  justify-content: end;
+  gap: 1rem;
+}
+
+/*#endregion Pagination*/
+
 /**Buttons**/
 
 .btn {
@@ -279,6 +289,11 @@ footer {
 }
 .btn:hover {
   cursor: pointer;
+}
+
+.btn.icon {
+  padding: 12px;
+  font-size: 1.2rem; 
 }
 
 .btn.primary {
@@ -698,7 +713,7 @@ footer {
 
   border: 2px solid var(--violet-colour);
   border-radius: 0.25rem;
-  background-color: var(--white-colour);
+  background-color: white;
   cursor: pointer;
 }
 
@@ -716,7 +731,7 @@ footer {
   border-top: none;
   border-radius: 0px 0px 4px 4px;
   
-  background-color: var(--white-colour);
+  background-color: white;
   list-style: none;
   padding: 10px;
 }
@@ -817,6 +832,7 @@ footer {
   max-width: 300px;
   overflow: hidden;
 
+  background-color: white;
   border: 2px solid var(--bright-purple-colour);
   border-bottom: none;
 }
