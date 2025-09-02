@@ -786,8 +786,13 @@ footer {
 /*#region News*/
 
 .article-list {
-  display: flex;
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
   gap: 1.5rem;
+  list-style: none;
+  padding-left: 0;
 }
 
 .article-card {
