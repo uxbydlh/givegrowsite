@@ -1,6 +1,9 @@
 ---
 title: Article Five Title
 categories: ['dev', 'astro']
+thumbnail:
+  src: https://picsum.photos/200/300
+  alt: jjdfnjkds
 ---
 
 ## What is Lorem Ipsum?

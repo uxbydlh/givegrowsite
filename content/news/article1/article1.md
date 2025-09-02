@@ -1,6 +1,10 @@
 ---
 title: Article One Title
+subheading: Look at me I'm the subheading
 categories: ['dev', 'javascript', 'html', 'multi word category']
+thumbnail:
+  src: https://picsum.photos/200/300
+  alt: jjdfnjkds
 ---
 
 ## What is Lorem Ipsum?

@@ -1,6 +1,9 @@
 ---
 title: Article Three Title
 categories: ['dev', 'javascript', '11ty']
+thumbnail:
+  src: https://picsum.photos/200/300
+  alt: jjdfnjkds
 ---
 
 ## What is Lorem Ipsum?
