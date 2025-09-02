@@ -227,6 +227,31 @@ main:first-child {
 
 /*#endregion Hero*/
 
+/*#region Sections*/
+
+section.top {
+  padding-top: 2rem;
+}
+
+section.centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+/*#endregion Sections*/
+
+/*#region Labels*/
+
+[aria-labelledby] {
+  padding-top: 0.5rem;
+}
+
+/*#endregion Labels*/
+
 .content,
 .donate,
 footer {

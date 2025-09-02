@@ -19,24 +19,27 @@ var pagination = {
 
 <div class="" id="News">
 
-	<div class="custom-select">
-		<button id="selector-button" class="select-button" role="combobox"
-		aria-label="select button" aria-haspopup="listbox" aria-expanded="false"
-		aria-controls="select-dropdown">
-			<span class="selected-value">
-				Select Category
-			</span>
-			<i class="ri-arrow-down-s-line dropdown-arrow"></i>
-		</button>
-		<div class="select-dropdown-wrapper">
-			<ul class="select-dropdown hidden" role="listbox" id="select-dropdown"
-			aria-labelledby="selector-button">
-				{% for category in collections.categories %}
-				<a href="/news/{{category.slug}}"><li value="/news/{{category.slug}}">{{category.title}}</li></a>
-				{% endfor %}
-			</ul>
+	<section class="centre top">
+		<h3 id="select-title">Category</h3>
+		<div class="custom-select" aria-labelledby="select-title">
+			<button id="selector-button" class="select-button" role="combobox"
+			aria-label="select button" aria-haspopup="listbox" aria-expanded="false"
+			aria-controls="select-dropdown">
+				<span class="selected-value">
+					Select Category
+				</span>
+				<i class="ri-arrow-down-s-line dropdown-arrow"></i>
+			</button>
+			<div class="select-dropdown-wrapper">
+				<ul class="select-dropdown hidden" role="listbox" id="select-dropdown"
+				aria-labelledby="selector-button">
+					{% for category in collections.categories %}
+					<a href="/news/{{category.slug}}"><li value="/news/{{category.slug}}">{{category.title}}</li></a>
+					{% endfor %}
+				</ul>
+			</div>
 		</div>
-	</div>
+	</section>
 
 	<ol>
 		{%  for article in news %}
@@ -49,7 +52,7 @@ var pagination = {
 	{% if pagination.href.previous %}<a href="{{pagination.href.previous}}">Back</a>{% endif %}
 
 	{% if pagination.href.next %}<a href={{pagination.href.next}}>Next</a>{% endif %}
-</div>
+</section>
 
 
 <script>{% include "js/dropdown.js" %}</script>
