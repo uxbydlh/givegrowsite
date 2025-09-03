@@ -11,6 +11,7 @@
   --violet-colour: #DADEFF;
   --bright-violet-colour: #7182FF;
   --bright-purple-colour: #554EE6;
+  --deep-purple-colour: #403BAC;
   --white-colour: #FFF9F5;
   --text-dark-colour: #120F50;
   --text-light-colour: #fff;
@@ -93,6 +94,7 @@ a:visited {
 }
 
 a:hover {
+  cursor: pointer;
   color: var(--text-dark-colour);
 }
 
@@ -168,7 +170,7 @@ main:first-child {
   align-self: stretch;
   gap: 1rem;
   /*Style*/
-  background: var(--bright-purple-colour);
+  background: var(--deep-purple-colour);
   color: var(--text-light-colour);
 }
 
@@ -238,6 +240,8 @@ section.body {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 
@@ -252,6 +256,8 @@ section.body {
   align-self: center;
   justify-content: center;
   justify-self: center;
+
+  width: 100%;
 }
 
 /*#endregion Sections*/
@@ -267,7 +273,7 @@ section.body {
 .content,
 .donate,
 footer {
-  padding: 1rem;
+  padding: 4rem;
 }
 
 /*#region Pagination*/
@@ -286,6 +292,12 @@ footer {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+}
+
+@media screen and (max-width: 650px) {
+  .btn-group {
+    flex-direction: column;
+  }
 }
 
 .btn {
@@ -707,9 +719,10 @@ footer {
 
 .custom-select {
   position: relative;
-  display: inline-block;
-  width: 300px;
-  max-width: 100%;
+  display: flex;
+  width: 100%;
+  min-width: 220px;
+  max-width: 400px;
 }
 
 .select-button {
@@ -907,8 +920,6 @@ footer {
   display: flex;
   flex-direction: row;
   gap: 2rem;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
 
   background-color: var(--violet-colour);
 }
@@ -958,3 +969,49 @@ section.donate img {
 }
 
 /*#endregion Donate*/
+
+/*#region Footer*/
+footer {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: flex-end;
+
+  background-color: var(--deep-purple-colour);
+  color: var(--text-light-colour);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+
+.footer-links a {
+  color: var(--text-light-colour);
+}
+
+@media screen and (max-width: 1118px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    place-items: center;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  footer {
+
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links {
+    width: 100%;
+    
+  }
+}
+
+/*#endregion Footer*/
