@@ -9,6 +9,13 @@ import pluginFilters from "./_config/filters.js";
 //replaced requires with imports
 import striptags from "striptags";
 import markdownIt from "markdown-it";
+import site from './_data/site.js';
+const toAbsoluteUrl = (url) => { 
+	console.log('LOOK HERE!!!!!!!!!!!!!!!!!!!!');
+	console.log(site.baseUrl);
+	console.log(url);
+	return new URL(url, site.baseUrl).href; 
+};
 
 //dynamic categories plugin from bryan robinson
 import dynamicCategories from "eleventy-plugin-dynamic-categories";
@@ -90,7 +97,7 @@ export default async function(eleventyConfig) {
 	});
 
 	//Adding an images folder
-	eleventyConfig.addPassthroughCopy("/assets/images");
+	eleventyConfig.addPassthroughCopy("assets/images/global/");
 
 	// Image optimization: https://www.11ty.dev/docs/plugins/image/#eleventy-transform
 	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
@@ -136,6 +143,9 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addFilter("md", function (content = "") {
 		return markdownIt({ html: true }).render(content);
 	});
+
+	//Auto-prefix for absolute URLs
+	eleventyConfig.addFilter('toAbsoluteUrl', toAbsoluteUrl);
 
 	//Dynamic categories plugin
 	eleventyConfig.addPlugin(dynamicCategories, {
@@ -189,7 +199,7 @@ export const config = {
 	// it will transform any absolute URLs in your HTML to include this
 	// folder name and does **not** affect where things go in the output folder.
 
-	// pathPrefix: "/",
+	pathPrefix: "/",
 };
 
 /**
