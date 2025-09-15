@@ -1,16 +1,45 @@
 ---
-    layout: layouts/post.njk
-    permalink: /news/{{category.slug}}/index.html
+    layout: layouts/base.njk
+    permalink: /news/{{category.slug | slug }}/index.html
     pagination:
         data: collections.categories
         size: 1
         alias: category
     eleventyComputed: 
-        title: News entries with "{{category.title}}" category
+        title: 'News tagged: "{{category.title}}"'
 ---
+    <div class="banner">
+        <a href="PLACEHOLDER" class="btn secondary"><i class="ri-arrow-left-line"></i> Back to News </a>
+        <h1 class>{{ title }}</h1>
+        <ul class="post-metadata">
+            <li><time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></li>
+            {%- for tag in tags | filterTagList %}
+            {%- set tagUrl %}/tags/{{ tag | slugify }}/{% endset %}
+            <li><a href="{{ tagUrl }}" class="post-tag">{{ tag }}</a>{%- if not loop.last %}, {% endif %}</li>
+            {%- endfor %}
+        </ul>
+    </div>
 
-<ul>
-{% for article in category.posts %}
-   <li> {{article.data.title}} </li>
-{% endfor %}
-</ul>
+<div class="content">
+    <section class="body">
+        <ol class="article-list">
+        {% for article in category.posts %}
+            <li class="article-card">
+                    <a href="{{article.url}}" class="article-card-link">
+                        {% if article.data.thumbnail %}
+                            <img src='{{article.data.thumbnail.src}}' alt='{{article.data.thumbnail.alt}}'>
+                        {% else %}
+                            <img src="../assets/images/GiveGrowLogo.svg" alt="No article thumbnail image available">
+                        {% endif %}
+                        <div>
+                            <h3>{{article.data.title}}</h3>
+                            <p>{{article.data.subheading}}</p>
+                            <button class="btn transparent">Read More<i class="ri-arrow-right-line"></i></button>
+                        </div>
+                    </a>
+                </li>
+        {% endfor %}
+        </ol>
+        
+    </section>
+</div>
