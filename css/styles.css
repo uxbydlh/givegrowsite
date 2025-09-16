@@ -286,6 +286,11 @@ footer {
   color: var(--bright-purple-colour);
 }
 
+.btn.hug-content {
+  display: inline-flex;
+  width: fit-content;
+}
+
 .nav__buttons {
   display: flex;
   align-items: center;

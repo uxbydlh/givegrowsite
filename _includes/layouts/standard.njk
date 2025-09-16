@@ -10,7 +10,12 @@ layout: layouts/base.njk
                 <h1>{{ title }}</h1>
                 <h3>{{ subheading }}</h3>
                 {% if heroBtn %}
-                <a href="#" class="btnHero">{{heroBtn}}</a>
+                <a href="{{heroBtn.link | toAbsoluteUrl }}" class="btn secondary hug-content">
+                    {{heroBtn.txt}}
+                    {% if heroBtn.icon %}
+                    <i class="{{heroBtn.icon}}"></i>
+                    {% endif %}
+                </a>
                 {% endif %}
             </div>
             <div class="heroRight">

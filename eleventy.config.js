@@ -13,6 +13,12 @@ import markdownIt from "markdown-it";
 //dynamic categories plugin from bryan robinson
 import dynamicCategories from "eleventy-plugin-dynamic-categories";
 
+//Ensure urls are converted to use site base (for images, navigation, etc.)
+import metadata from "./_data/metadata.js";
+const toAbsoluteUrl = (url) => {
+	return new URL (url, metadata.devUrl).href;
+}
+
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
 	// Drafts, see also _data/eleventyDataSchema.js
@@ -136,6 +142,9 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addFilter("md", function (content = "") {
 		return markdownIt({ html: true }).render(content);
 	});
+
+	//Auto-prefix for absolute URLs
+	eleventyConfig.addFilter('toAbsoluteUrl', toAbsoluteUrl);
 
 	//Dynamic categories plugin
 	eleventyConfig.addPlugin(dynamicCategories, {
