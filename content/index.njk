@@ -56,7 +56,19 @@ const modelCards = [
 
 //TUTORS AND STUDENTS
 
-const tutorTitle = "Tutors placeholder title";
+const tutorSect = {
+	title: "Tutors Gain Real Experience",
+	bulletPoints: [
+		"Take on both paid and volunteer tutoring opportunities with full flexibility to fit you.",
+		"Access free training and continuous feedback to grow your skills.",
+		"Get official work references after 3 months",
+		"Log verified volunteering hours for your professional development",
+		"Safe tutoring sessions covered by our Public Liability Insurance",
+		"Have your say in how we run this service and help us improve",
+		"Join a purpose-driven community where you can help others grow alongside you."
+	]
+};
+const tutorTitle = "Tutors Gain Real Experience";
 const tutorBold = "Bolded statement about tutoring - do they make any money? Explain how this works for them";
 const tutorPara = "Statement about tutoring - do they make any money? Explain how this works for them."
 const tutorBtns = [
@@ -71,10 +83,12 @@ const studentBold = "Bolded statement about how you serve students of all budget
 const studentPara = "Statement about how you serve students of all budgets - no one turned away model.";
 const studentBtns = [
 	{
+		btnType: "primary",
 		btnText: "Apply now",
 		btnLink: "#wip"
 	},
 	{
+		btnType: "secondary",
 		btnText: "Book a session",
 		btnLink: "#wip"
 	},
@@ -110,27 +124,48 @@ const newsBtn = {
 			</li>
 		{% endfor %}
 	</ul>
+	<a href="#" class="btn primary">
+        <p>Visit our FAQ</p>
+		<i class="ri-arrow-right-line"></i>
+    </a>
 </section>
 
-<div class="" id="TutorsStudents">
-	<div>
-		<h2>{{tutorTitle}}</h2>
-		<b>{{tutorBold}}</b>
-		<p>{{tutorPara}}</p>
-		{% for btn in tutorBtns %}
-			<a href="{{btn.btnLink}}">{{btn.btnText}}</a>
-		{% endfor %}
+<section class="centre pink" id="TutorsStudents">
+	<div class="section-row image-right">
+		<div class="row-column text">
+			<h2>{{tutorSect.title}}</h2>
+			<b>Join our team of tutors and enjoy the benefits that come with working with Give and Grow, including:</b>
+			<ul class="list-bullet">
+				{%for point in tutorSect.bulletPoints%}
+				<li>{{point}}</li>
+				{%endfor%}
+			</ul>
+			<b>If you are interested in being a part of our mission, please reach out to <a class="inline" href="mailto:Give.and.grow.cic@gmail.com">Give.and.grow.cic@gmail.com</a></b>
+			{% for btn in tutorBtns %}
+				<a class="btn primary" href="{{btn.btnLink}}">{{btn.btnText}}</a>
+			{% endfor %}
+		</div>
+		<div class ="row-column image">
+			<img src="../assets/images/home/tutors-blob.png" alt="placeholder image">
+		</div>
 	</div>
-	<hr>
-	<div>
-		<h2>{{studentTitle}}</h2>
-		<b>{{studentBold}}</b>
-		<p>{{studentPara}}</p>
-		{% for btn in studentBtns %}
-			<a href="{{btn.btnLink}}">{{btn.btnText}}</a>
-		{% endfor %}
+	<img class="divider-hr" src="../assets/dividers/divider-hr-1.svg" alt="Section divider">
+	<div class="section-row">
+		<div class ="row-column image">
+			<img src="../assets/images/home/student-blob.png" alt="placeholder image">
+		</div>
+		<div class="row-column text">
+			<h2>{{studentTitle}}</h2>
+			<b>{{studentBold}}</b>
+			<p>{{studentPara}}</p>
+			<div class="btn-row-inline">
+				{% for btn in studentBtns %}
+					<a class="btn {{btn.btnType}}" href="{{btn.btnLink}}">{{btn.btnText}}</a>
+				{% endfor %}
+			</div>
+		</div>
 	</div>
-</div>
+</section>
 
 <div class="" id="News">
 	<h1>News</h1>

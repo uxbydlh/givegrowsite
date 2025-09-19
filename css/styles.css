@@ -12,6 +12,9 @@
   --bright-violet-colour: #7182FF;
   --bright-purple-colour: #554EE6;
   --deep-purple-colour: #403BAC;
+
+  --pink-colour: #E6C6ED;
+
   --white-colour: #FFF9F5;
   --text-dark-colour: #120F50;
   --text-light-colour: #fff;
@@ -75,6 +78,11 @@ a {
   text-decoration: none;
 }
 
+a.inline {
+  color: var(--bright-purple-colour);
+  text-decoration: underline;
+}
+
 a:active {
   color: var(--text-dark-colour);
 }
@@ -85,12 +93,18 @@ a:visited {
 
 a:hover {
   color: var(--text-dark-colour);
+  cursor: pointer;
 }
 
 h1 {
   font-family: var(--header-font);
   font-weight: 700;
   color: var(--deep-purple-colour);
+}
+
+h2 {
+  font-family: var(--header-font);
+  font-weight: 700;
 }
 
 p {
@@ -230,9 +244,9 @@ main:first-child {
 /*#region Sections*/
 
 section {
-  padding-left: 8vw;
-  padding-right: 8vw;
   gap: 2.5rem;
+  padding-top: 3.75rem;
+  padding-bottom: 3.75rem;
 }
 
 section.top {
@@ -248,6 +262,57 @@ section.centre {
   justify-self: center;
 }
 
+section.pink {
+  background-color: var(--pink-colour);
+}
+
+/*Row within a section*/
+.section-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.section-row.image-right {
+  flex-wrap: wrap-reverse;
+}
+
+/*Column within a row*/
+.row-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 0;
+  max-width: 100%;
+}
+
+.row-column.text {
+  align-items: flex-start;
+}
+
+.row-column.image {
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  aspect-ratio: 16/9;
+  max-height: 300px;
+}
+
+.row-column.image picture,
+.row-column.image img {
+  max-height: 100%;
+  width: auto;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
 /*#endregion Sections*/
 
 /*#region Labels*/
@@ -258,10 +323,15 @@ section.centre {
 
 /*#endregion Labels*/
 
+.content {
+  background-color: var(--white-colour);
+}
+
 .content,
 .donate,
 footer {
-  padding: 1rem;
+  padding-left: 8vw;
+  padding-right: 8vw;
 }
 
 /*#region Buttons*/
@@ -295,6 +365,13 @@ footer {
 .btn.hug-content {
   display: inline-flex;
   width: fit-content;
+}
+
+.btn-row-inline {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .nav__buttons {
