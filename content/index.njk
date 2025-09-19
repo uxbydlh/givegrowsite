@@ -20,7 +20,7 @@ const heroImageAlt = "A group of three students sit down to study together. The 
 
 //HOW DOES IT WORK
 
-const modelStatement = "Give and Grow is a community interest company dedicated to identifying and supporting students who are unable to fund tutoring sessions, targeting particularly the students who are not eligible for any financial support from traditional systems. This platform offers a pay-it forward model where proceeds from paid tutoring sessions are used to directly fund free lessons for students in need. The eligibility for free sessions are determined on a case-by-case basis and the individual context of each student.";
+const modelStatement = "<b>Give and Grow</b> is a community interest company dedicated to <b>identifying and supporting students who are unable to fund tutoring sessions</b>, targeting the students who are <b>not eligible</b> for any financial support from <b>traditional systems</b>. This platform offers a <b>pay-it forward model</b> where proceeds from paid tutoring sessions are used to directly fund <b>free lessons for students in need</b>. The eligibility for free sessions are determined on a <b>case-by-case basis</b> and the individual context of each student.";
 const modelCards = [
 	{
 		head: "No One Falls Through",
@@ -30,7 +30,7 @@ const modelCards = [
 			"Accessing support shouldn't depend on paperwork privilege or luck"
 		],
 		image: "../assets/images/home/blob-net.png",
-		altTxt: "PLACEHOLDER ALT TEXT"
+		altTxt: "A simple, hand-drawn illustration of a safety net"
 	},
 	{
 		head: "Why We're Different",
@@ -39,8 +39,8 @@ const modelCards = [
 			"Tutors gain real experience working with students and are provided with relevant, NTP-based training.",
 			"We have a trust-based system, which means students can get the help they need without being held back by countless forms."
 		],
-		image: "../assets/images/home/blob-net.png",
-		altTxt: "PLACEHOLDER ALT TEXT"
+		image: "../assets/images/home/blob-tutor.png",
+		altTxt: "A simple, hand-drawn illustration of a tutor holding a pointer"
 	},
 	{
 		head: "Community-Driven",
@@ -49,8 +49,8 @@ const modelCards = [
 			"Our tutors are mission-driven, and mainly comprised of fellow university students seeking work experience.",
 			"We strive to create a supportive culture of mutual aid and learning together."
 		],
-		image: "../assets/images/home/blob-net.png",
-		altTxt: "PLACEHOLDER ALT TEXT"
+		image: "../assets/images/home/blob-cycle.png",
+		altTxt: "A simple, hand-drawn illustration of two arrows forming a cycle"
 	}	
 ];
 
@@ -90,23 +90,27 @@ const newsBtn = {
 };
 ---
 
-<div class="Cards3" id="Model">
+<section class="top centre" id="Model">
 	<h1>How Does it Work?</h1>
-	<p>{{modelStatement}}</p>
-	<ul class="CardList">
+	<p>{{modelStatement | safe }}</p>
+	<ul class="card-list">
 		{% for card in modelCards %}
 			<li>
-				<img src="{{card.image}}" alt="{{card.altTxt}}">
-				{{ card.head }}
-				<ul>
-					{% for point in card.bulletPoints %}
-					<li>{{point}}</li>
-					{% endfor %}
-				</ul>
+				<div class="card-image">
+					<img src="{{card.image}}" alt="{{card.altTxt}}">
+				</div>
+				<div class="card-text">
+					<h3>{{ card.head }}</h3>
+					<ul class="list-bullet">
+						{% for point in card.bulletPoints %}
+						<li>{{point}}</li>
+						{% endfor %}
+					</ul>
+				</div>
 			</li>
 		{% endfor %}
 	</ul>
-</div>
+</section>
 
 <div class="" id="TutorsStudents">
 	<div>

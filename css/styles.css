@@ -11,6 +11,7 @@
   --violet-colour: #DADEFF;
   --bright-violet-colour: #7182FF;
   --bright-purple-colour: #554EE6;
+  --deep-purple-colour: #403BAC;
   --white-colour: #FFF9F5;
   --text-dark-colour: #120F50;
   --text-light-colour: #fff;
@@ -67,16 +68,6 @@ body {
   /*max-width: 80em;*/
 }
 
-ul {
-  list-style: none;
-  /* Color highlighting when pressed on mobile devices */
-  /*-webkit-tap-highlight-color: transparent;*/
-}
-
-ol {
-  list-style: none;
-}
-
 /*Remove link styling - re-add this for inline text*/
 
 a {
@@ -99,6 +90,11 @@ a:hover {
 h1 {
   font-family: var(--header-font);
   font-weight: 700;
+  color: var(--deep-purple-colour);
+}
+
+p {
+  max-width: 60vw;
 }
 
 main{
@@ -163,7 +159,11 @@ main:first-child {
   align-self: stretch;
   gap: 1rem;
   /*Style*/
-  background: var(--bright-purple-colour);
+  background: var(--deep-purple-colour);
+  color: var(--text-light-colour);
+}
+
+.hero h1 {
   color: var(--text-light-colour);
 }
 
@@ -206,7 +206,7 @@ main:first-child {
     align-self: stretch;
     gap: 0.5rem;
     /*Style*/
-    background: var(--bright-purple-colour);
+    background: var(--deep-purple-colour);
     color: var(--text-light-colour);
   }
   .heroLeft,
@@ -229,8 +229,14 @@ main:first-child {
 
 /*#region Sections*/
 
+section {
+  padding-left: 8vw;
+  padding-right: 8vw;
+  gap: 2.5rem;
+}
+
 section.top {
-  padding-top: 2rem;
+  padding-top: 4.5rem;
 }
 
 section.centre {
@@ -258,7 +264,7 @@ footer {
   padding: 1rem;
 }
 
-/**Buttons**/
+/*#region Buttons*/
 
 .btn {
   display: flex;
@@ -296,6 +302,77 @@ footer {
   align-items: center;
   gap: 16px;
 }
+/*#endregion Buttons*/
+
+/*#region Cards*/
+.card-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  align-self: stretch;
+  flex-wrap: wrap;
+}
+
+.card-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  max-width: 100%;
+}
+
+.card-image {
+  display: flex;
+  align-self: stretch;
+  justify-content: center;
+  aspect-ratio: 16/9;
+  max-height: 200px;
+}
+
+.card-image picture,
+.card-image img {
+  max-height: 100%;
+  width: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.card-text {
+  display: flex;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  align-self: stretch;
+}
+
+.card-text li {
+  display: list-item;
+}
+/*#endregion Cards*/
+
+/*#region Lists*/
+
+ul {
+  list-style: none;
+  /* Color highlighting when pressed on mobile devices */
+  /*-webkit-tap-highlight-color: transparent;*/
+}
+
+ol {
+  list-style: none;
+}
+
+ul.list-bullet {
+  list-style-type: disc;
+}
+
+ul.list-bullet li+li {
+  margin-top: 0.5rem;
+}
+
+/*#endregion Lists*/
+
 /*#endregion reusable classes*/
 
 /*=============== HEADER ===============*/
