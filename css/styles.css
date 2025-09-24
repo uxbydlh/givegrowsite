@@ -266,6 +266,10 @@ section.pink {
   background-color: var(--pink-colour);
 }
 
+section.violet {
+  background-color: var(--violet-colour);
+}
+
 /*Row within a section*/
 .section-row {
   display: flex;
