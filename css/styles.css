@@ -450,6 +450,19 @@ ul.list-bullet li+li {
 
 /*#endregion Lists*/
 
+/*#region Dividers & Diagrams*/
+
+picture:has(.divider-hr){
+  display: flex;
+  justify-content: center;
+}
+
+.divider-hr {
+  max-width: 110%;
+}
+
+/*#endregion Dividers & Diagrams*/
+
 /*#endregion reusable classes*/
 
 /*=============== HEADER ===============*/

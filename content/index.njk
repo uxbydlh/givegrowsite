@@ -68,15 +68,23 @@ const tutorSect = {
 		"Join a purpose-driven community where you can help others grow alongside you."
 	]
 };
-const tutorTitle = "Tutors Gain Real Experience";
-const tutorBold = "Bolded statement about tutoring - do they make any money? Explain how this works for them";
-const tutorPara = "Statement about tutoring - do they make any money? Explain how this works for them."
 const tutorBtns = [
 	{
 		btnText: "Join us",
 		btnLink: "#wip"
 	},
 ];
+
+const studentSect = {
+	title: "Students succeed here",
+	bulletPoints: [
+		"Simplified, active learning for GCSE and A-level students.",
+		"Personalised tutoring plans that suit your budget and needs.",
+		"Support and past-paper preparation for exams.",
+		"Tutors close to their own age who are more familiar with the current curriculum.",
+		"The ability to give feedback that helps tailor the tutoring to their personal requirements."
+	]
+};
 
 const studentTitle = "Students succeed here";
 const studentBold = "Bolded statement about how you serve students of all budgets - no one turned away model";
@@ -137,7 +145,7 @@ const newsBtn = {
 			<b>Join our team of tutors and enjoy the benefits that come with working with Give and Grow, including:</b>
 			<ul class="list-bullet">
 				{%for point in tutorSect.bulletPoints%}
-				<li>{{point}}</li>
+				<li>{{ point | safe }}</li>
 				{%endfor%}
 			</ul>
 			<b>If you are interested in being a part of our mission, please reach out to <a class="inline" href="mailto:Give.and.grow.cic@gmail.com">Give.and.grow.cic@gmail.com</a></b>
@@ -155,9 +163,13 @@ const newsBtn = {
 			<img src="../assets/images/home/student-blob.png" alt="placeholder image">
 		</div>
 		<div class="row-column text">
-			<h2>{{studentTitle}}</h2>
-			<b>{{studentBold}}</b>
-			<p>{{studentPara}}</p>
+			<h2>{{studentSect.title}}</h2>
+			<b>Give a little and grow a <i>lot</i> with other students. When you study with us, you enjoy the following benefits:</b>
+			<ul class="list-bullet">
+				{%for point in studentSect.bulletPoints%}
+				<li>{{point}}</li>
+				{%endfor%}
+			</ul>
 			<div class="btn-row-inline">
 				{% for btn in studentBtns %}
 					<a class="btn {{btn.btnType}}" href="{{btn.btnLink}}">{{btn.btnText}}</a>
