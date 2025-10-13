@@ -76,7 +76,7 @@ testimonialSource: Whoever or whatever this quote is from.
 
 <section id="Policy Section">
     <ol class="policy-list">
-        {% for policy in policies %}
+        {% for policy in collections.policies %}
         <li class="policy-card">
             <a href="{{policy.url}}" class="policy-card-link">
                 <img src='{{policy.data.blob.src}}' alt="">
