@@ -1,5 +1,7 @@
 ---
-title: "Cookie Policy"
+title: Cookie Policy
+blob: 
+    src: ../assets/images/about/Blob-Cookies.webp
 ---
 
 ## What is Lorem Ipsum?
