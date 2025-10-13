@@ -4,9 +4,9 @@ blob:
     src: ../assets/images/about/Blob-Risk.webp
 ---
 
-**For: Give and Grow CIC**
+**For: Give and Grow CIC**    
 
- **Effective Date: 01/09/2025**
+**Effective Date: 01/09/2025**    
 
 ### **1\.  Purpose**
 

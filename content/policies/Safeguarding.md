@@ -4,8 +4,8 @@ blob:
     src: ../assets/images/about/Blob-SG.webp
 ---
 
-**Review Date:** 05/09/2026
-**Designated Safeguarding Lead (DSL):** Eva Mampilly evamevam2019@gmail.com
+**Review Date:** 05/09/2026    
+**Designated Safeguarding Lead (DSL):** Eva Mampilly evamevam2019@gmail.com    
 
 ---
 
@@ -133,8 +133,8 @@ If your pupil is under the age of 18 you must ensure that a parent or guardian p
 
 **This policy will be reviewed annually or following a significant safeguarding incident, legal change, or operational change.**
 
-**Reviewed by:** Eva Mampilly
-**Review date:** 26/06/25
+**Reviewed by:** Eva Mampilly    
+**Review date:** 26/06/25    
 
 ---
 
