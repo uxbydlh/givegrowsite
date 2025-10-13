@@ -6,7 +6,7 @@ layout: layouts/base.njk
 <style>{% include "css/prism-diff.css" %}</style>
 
 <div class="banner">
-    <a href="PLACEHOLDER" class="btn secondary"><i class="ri-arrow-left-line"></i> Back to About </a>
+    <a href="{{'/about' | toAbsoluteUrl }}" class="btn secondary"><i class="ri-arrow-left-line"></i> Back to About </a>
     <h1>{{ title }}</h1>
     <ul class="post-metadata">
 	    <li><time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></li>
