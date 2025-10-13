@@ -4,34 +4,42 @@ eleventyNavigation:
     order: 2
 
 title: About
-
 subheading: Give and Grow is a community interest company dedicated to identifying and supporting students who are unable to fund tutoring sessions, targeting particularly the students who are not eligible for any financial support from traditional systems.
+heroImagePath: ../assets/images/hero/Hero-About.webp
 
 testimonialQuote: Testimonial quote, or quote from article in here
 testimonialSource: Whoever or whatever this quote is from.
 
 ---
 
-<div id="about-purpose">
-    <h2>Our Purpose</h2>
-    <p>
-        This organisation was created to identify and support students who are unable to pay 
-        for additional tutoring services to supplement their education, because of financial 
-        restraints and burdens.<br><br>
+<section class="centre" id="about-purpose">
+    <div class="section-row image-right">
+        <div class="row-column text">
+            <h2>Our Purpose</h2>
+            <p>
+                This organisation was created to identify and support students who are unable to pay 
+                for additional tutoring services to supplement their education, because of financial 
+                restraints and burdens.<br><br>
 
-        Our services are unique in that they are not restricted to the traditional metrics
-        qualifying <b>'disadvantaged backgrounds'</b>, but will also include those who seem to be
-        financially secure on paper, <b>but are unable to fund these needs in reality</b>. Opening
-        these services to those who fall through the cracks will allow us to empower <b>all</b> students
-        to receive the guidance and support their needs.<br><br>
-        
-        We conduct regular tutoring sessions charged based on the financial capabilities of each individual
-        student. All monetary profits are <b>reinvested</b> to expand the range and quality of 
-        services and also increase the number of free students tutored. It's important to 
-        ensure the students who want to study are given the chance to, regardless of their
-        financial situation.
-    </p>
-</div>
+                Our services are unique in that they are not restricted to the traditional metrics
+                qualifying <b>'disadvantaged backgrounds'</b>, but will also include those who seem to be
+                financially secure on paper, <b>but are unable to fund these needs in reality</b>. Opening
+                these services to those who fall through the cracks will allow us to empower <b>all</b> students
+                to receive the guidance and support their needs.<br><br>
+                
+                We conduct regular tutoring sessions charged based on the financial capabilities of each individual
+                student. All monetary profits are <b>reinvested</b> to expand the range and quality of 
+                services and also increase the number of free students tutored. It's important to 
+                ensure the students who want to study are given the chance to, regardless of their
+                financial situation.
+            </p>
+        </div>
+        <div class ="row-column image">
+			<img src="../assets/images/about/Our-Purpose.webp" alt="A student and tutor talk to eachother, supported by a drawing of hands. The student has a drawing of a lightbulb above their head, indicating an idea.">
+		</div>
+    </div>
+    
+</section>
 
 <div id="about-testimonial">
     <q>{{testimonialQuote}}</q>
@@ -65,3 +73,20 @@ testimonialSource: Whoever or whatever this quote is from.
     </div>
     <a>Donate</a>
 </div>
+
+<section id="Policy Section">
+    <ol class="policy-list">
+        {% for policy in policies %}
+        <li class="policy-card">
+            <a href="{{policy.url}}" class="policy-card-link">
+                <img src='{{policy.data.blob.src}}' alt="">
+            </a>
+            <div>
+                <h3>{{policy.data.title}}</h3>
+                <p>{{policy.data.subheading}}</h3>
+                <button class="btn transparent">Read More<i class="ri-arrow-right-line"></button>
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
