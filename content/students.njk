@@ -6,9 +6,43 @@ const eleventyNavigation = {
 
 const title = "Students";
 const subheading = "Student page - Lorem Ipsum Dolor. Replace this text section with something more meaningful soon.";
+const heroImagePath = "../assets/images/hero/Hero-Students.webp"
 
 const testimonialQuote = "Testimonial quote, or quote from article in here";
 const testimonialSource = "Whoever or whatever this quote is from.";
+
+const modelCards = [
+	{
+		head: "Affordable Tutoring for All",
+		bulletPoints: [
+			"Supports students let down by traditional aid.",
+			"Eligibility determined on a case-by-case basis with full confidentiality",
+			"Accessing support shouldn't depend on paperwork privilege or luck"
+		],
+		image: "../assets/images/students/blob-afford.webp",
+		altTxt: ""
+	},
+	{
+		head: "Progress Over Profits",
+		bulletPoints: [
+			"Our model is self-funding - donations help us, but we don't entirely rely on them.",
+			"Tutors gain real experience working with students and are provided with relevant, NTP-based training.",
+			"We have a trust-based system, which means students can get the help they need without being held back by countless forms."
+		],
+		image: "../assets/images/students/blob-progress.webp",
+		altTxt: ""
+	},
+	{
+		head: "Community Support",
+		bulletPoints: [
+			"This initiative works through the kindness of paying students who choose to help other students grow with them.",
+			"Our tutors are mission-driven, and mainly comprised of fellow university students seeking work experience.",
+			"We strive to create a supportive culture of mutual aid and learning together."
+		],
+		image: "../assets/images/students/blob-support.webp",
+		altTxt: ""
+	}	
+];
 ---
 
 <div>
@@ -36,44 +70,51 @@ const testimonialSource = "Whoever or whatever this quote is from.";
     <a>Find out more</a>
 </div>
 
-<div>
-	<h1>How does out model work for you?</h1>
+<section class="centre">
+	<h1>How does our model work for you?</h1>
 	<p>
 		Statement about how this model allows you to provide the best possible tutoring 
 		you can at an affordable price. It lets you pay tutors while allowing you to serve 
 		those who cannot afford it, while also providing a better deal for those who can.
 	</p>
-	<div>
-		<h3>Affordable Tutoring for All</h3>
-		<p>Lorem ipsum Dolor</p>
-	</div>
-	<div>
-		<h3>Progress Over Profits</h3>
-		<p>Lorem ipsum Dolor</p>
-	</div><div>
-		<h3>Community Growth</h3>
-		<p>Lorem ipsum Dolor</p>
-	</div>
+	<ul class="card-list">
+		{% for card in modelCards %}
+		<li>
+			<div class="card-image">
+				<img src="{{card.image}}" alt="{{card.altTxt}}">
+			</div>
+			<div class="card-text">
+				<h3>{{card.head}}</h3>
+				<ul class="list-bullet">
+					{% for point in card.bulletPoints %}
+					<li>{{point}}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</li>
+		{% endfor %}
+	</ul>
 	<a>Visit Our FAQ</a>
-</div>
+</section>
 
-<div>
-	<div>
-		<div>
+<section class="centre violet">
+	<div class="section-row image-right">
+		<div class="row-column text">
 			<h2>I need a tutor!</h2>
 			<b>Statement about our tutors - what kind of people are they.</b>
 			<p>Statement about how it is easy to sign up</p>
 			<a>Sign Up</a>
 		</div>
-		<div>
-			WIP Image
+		<div class="row-column image">
+			<img src="../assets/images/students/Need-A-Tutor.webp" alt="Student looking to a drawing of a thought bubble on her right.">
 		</div>
 	</div>
-	<div>
-		<div>
-			WIP Image
+	<img class="divider-hr" src="../assets/dividers/divider-hr-1.svg" alt="">
+	<div class="section-row">
+		<div class="row-column image">
+			<img src="../assets/images/students/Concerned-About-Costs.webp" alt="Student looking to a drawing of a thought bubble on her right.">
 		</div>
-		<div>
+		<div class="row-column text">
 			<h2>Concerned about costs?</h2>
 			<b>Statement about how we try to find the right financial fit for everybody.</b>
 			<p>Statement about how we review things on an individual basis, so it doesn't matter
@@ -82,4 +123,4 @@ const testimonialSource = "Whoever or whatever this quote is from.";
 			<a>Sign Up</a>
 		</div>
 	</div>
-</div>
+</section>
