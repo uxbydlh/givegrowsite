@@ -177,6 +177,8 @@ main:first-child {
   /*Style*/
   background: var(--deep-purple-colour);
   color: var(--text-light-colour);
+  
+  padding: 2.5rem;
 }
 
 .hero h1 {
@@ -193,7 +195,6 @@ main:first-child {
   flex-direction: column;
   align-self: center;
   width: 50%;
-  padding: 2.5rem;
   gap: 1rem;
 }
 
@@ -201,7 +202,6 @@ main:first-child {
   display: flex;
   align-items: end;
   width: 50%;
-  padding-right: 2.5rem;
 }
 .heroRight img {
   max-width: 100%;
@@ -216,11 +216,11 @@ main:first-child {
   .hero {
     /*Layout*/
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     justify-content: center;
     align-items: stretch;
     align-self: stretch;
-    gap: 0.5rem;
+    gap: 1.5rem;
     /*Style*/
     background: var(--deep-purple-colour);
     color: var(--text-light-colour);
