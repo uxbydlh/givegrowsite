@@ -347,6 +347,9 @@ footer {
   align-items: center;
   gap: 8px;
   border-radius: 60px;
+
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
 }
 
 .btn.primary {
@@ -364,6 +367,15 @@ footer {
 .btn.secondary:hover {
   outline: 2px solid var(--bright-violet-colour);
   color: var(--bright-purple-colour);
+}
+
+.btn.transparent {
+  background-color: transparent;
+  border: none;
+  color: var(--bright-purple-colour);
+}
+.btn.transparent:hover {
+  background-color: var(--violet-colour);
 }
 
 .btn.hug-content {
@@ -938,5 +950,73 @@ picture:has(.divider-hr){
   transform: rotate(180deg);
 }
 
+/*#region Policies*/
+.policy-list {
+  width: 100%;
 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.policy-card{
+  border-bottom: 2px solid var(--bright-purple-colour);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.policy-card img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+  width: 100%;
+  height: auto;
+  max-width: 200px;
+  min-width: 200px;
+  overflow: hidden;
+}
+
+.policy-card div {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: start;
+  justify-content: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+
+/*Mobile view for policies*/
+@media screen and (max-width: 1200px) {
+  .policy-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 300px));
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .policy-card .policy-card-link {
+    flex-direction: column;
+  }
+
+  .policy-card img {
+    min-width: 140px;
+  }
+
+  .policy-card div {
+    max-width: 300px;
+    align-self: stretch;
+    padding-left: 1rem;
+  }
+}
+
+/*#endregion Policies*/
 
