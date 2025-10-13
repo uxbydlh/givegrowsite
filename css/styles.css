@@ -1017,7 +1017,7 @@ article p {
   width: 100%;
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 1.5rem;
   list-style: none;
   padding-left: 0;
@@ -1038,13 +1038,14 @@ article p {
   aspect-ratio: 1/1;
   width: 100%;
   height: auto;
-  max-width: 200px;
-  min-width: 200px;
+  max-width: 140px;
+  min-width: 140px;
   overflow: hidden;
 }
 
 .policy-card div {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-self: stretch;
   align-items: start;
@@ -1065,19 +1066,24 @@ article p {
     padding-left: 0;
   }
 
-  .policy-card .policy-card-link {
-    flex-direction: column;
+  .policy-card div {
+    align-self: stretch;
+    padding-left: 1rem;
   }
+}
+
+@media screen and (max-width: 600px) {
 
   .policy-card img {
     min-width: 140px;
   }
 
+  .policy-card,
   .policy-card div {
-    max-width: 300px;
-    align-self: stretch;
-    padding-left: 1rem;
+    flex-direction: column;
+    align-items: center;
   }
+
 }
 
 /*#endregion Policies*/
