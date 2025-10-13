@@ -6,28 +6,71 @@ const eleventyNavigation = {
 
 const title = "Tutors";
 const subheading = "Lorem Ipsum Dolor. Replace this with some meaningful text for tutors.";
+const heroImagePath = "../assets/images/hero/Hero-Tutors.webp"
 
 const testimonialQuote = "Testimonial quote from a tutor, or quote from article in here";
 const testimonialSource = "Whoever or whatever this quote is from.";
+
+const modelCards = [
+	{
+		head: "Work Experience",
+		bulletPoints: [
+			"Supports students let down by traditional aid.",
+			"Eligibility determined on a case-by-case basis with full confidentiality",
+			"Accessing support shouldn't depend on paperwork privilege or luck"
+		],
+		image: "../assets/images/tutors/blob-work.webp",
+		altTxt: ""
+	},
+	{
+		head: "Help Others",
+		bulletPoints: [
+			"Our model is self-funding - donations help us, but we don't entirely rely on them.",
+			"Tutors gain real experience working with students and are provided with relevant, NTP-based training.",
+			"We have a trust-based system, which means students can get the help they need without being held back by countless forms."
+		],
+		image: "../assets/images/tutors/blob-community.webp",
+		altTxt: ""
+	},
+	{
+		head: "Community Growth",
+		bulletPoints: [
+			"This initiative works through the kindness of paying students who choose to help other students grow with them.",
+			"Our tutors are mission-driven, and mainly comprised of fellow university students seeking work experience.",
+			"We strive to create a supportive culture of mutual aid and learning together."
+		],
+		image: "../assets/images/tutors/blob-growth.webp",
+		altTxt: ""
+	}	
+];
 ---
 
-<div>
-	<h1>Why Volunteer With Us?</h1>
-	<p>Statement about the benefits of volunteering.</p>
-	<div>
-		<h3>Work experience</h3>
-		<p>Lorem Ipsum Dolor</p>
-	</div>
-	<div>
-		<h3>Help Others</h3>
-		<p>Lorem Ipsum Dolor</p>
-	</div>
-	<div>
-		<h3>Community Growth</h3>
-		<p>Lorem Ipsum Dolor</p>
-	</div>
-	<a>Become a Volunteer</a>
-</div>
+<section class="centre">
+	<h1>Why Volunteer with Us?</h1>
+	<p>
+		Statement about how this model allows you to provide the best possible tutoring 
+		you can at an affordable price. It lets you pay tutors while allowing you to serve 
+		those who cannot afford it, while also providing a better deal for those who can.
+	</p>
+	<ul class="card-list">
+		{% for card in modelCards %}
+		<li>
+			<div class="card-image">
+				<img src="{{card.image}}" alt="{{card.altTxt}}">
+			</div>
+			<div class="card-text">
+				<h3>{{card.head}}</h3>
+				<ul class="list-bullet">
+					{% for point in card.bulletPoints %}
+					<li>{{point}}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</li>
+		{% endfor %}
+	</ul>
+	<a>Visit Our FAQ</a>
+</section>
 
 <div>
     <q>{{testimonialQuote}}</q>
