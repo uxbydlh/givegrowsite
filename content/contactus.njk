@@ -32,42 +32,66 @@ const FAQs = [
 	}
 ];
 ---
-<div>
-	<h2>Contact Us</h2>	
-	<!--from https://web3forms.com/ -->
-	<form action="https://api.web3forms.com/submit" method="POST">
 
-		<!-- Replace with your Access Key -->
-		<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+<section class="centre" id="contact-us">
+	<div class="section-row">
+		<div class="row-column text">
+			<h1>Contact Form</h1>	
+			<!--from https://web3forms.com/ -->
+			<form action="https://api.web3forms.com/submit" method="POST">
 
-		<!-- Form Inputs. Each input must have a name="" attribute -->
-		<label for="input-name">Name (Required)</label><br>
-		<input type="text" name="name" id="input-name" required><br>
-		<label for="input-email">Email (Required)</label><br>
-		<input type="email" name="email" id="input-email" required><br>
-		<label for="input-message">Message (Required)</label><br>
-		<textarea name="message" id="input-message" required></textarea><br>
+				<!-- Replace with your Access Key -->
+				<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+				<!-- Form Inputs. Each input must have a name="" attribute -->
+				<div>
+					<label for="input-name">Name (Required)</label>
+					<input type="text" name="name" id="input-name" required>
+				</div>
+				<div>
+					<label for="input-email">Email (Required)</label>
+					<input type="email" name="email" id="input-email" required>
+				</div>
+				<div class='text-area-container'>
+					<label for="input-message">Message (Required)</label><br>
+					<textarea name="message" id="input-message" maxlength="500" required></textarea><br>
+					<label for="input-message" class="below right" id="input-message-count"></label>
+				</div>
 
-		<!--Consent checkbox-->
-		<label for="input-consent">Consent</label><br>
-		<div>
-			<input type="checkbox" name="consent" id="input-consent" required>
-			<p>
-				Please check this box to consent to your data being stored in line with 
-				the guidelines set out in our <a>Privacy Policy</a>
-			</p>
+				<!--Consent checkbox-->
+				<div>
+					<label for="input-consent">Consent</label><br>
+					<div class="check-with-desc">
+						<input type="checkbox" name="consent" id="input-consent" required>
+						<p>
+							Please check this box to consent to your data being stored in line with 
+							the guidelines set out in our <a class="inline">Privacy Policy</a>
+						</p>
+					</div>
+				</div>
+
+				<!-- Honeypot Spam Protection -->
+				<input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+				<!-- Custom Confirmation / Success Page -->
+				<!-- <input type="hidden" name="redirect" value="https://mywebsite.com/thanks.html"> -->
+
+				<button class="btn primary" type="submit">Submit Form<i class="ri-arrow-right-line"></i></button>
+			</form>
 		</div>
+		<div class="row-column text">
+			<h1> Contact Information </h1>
+			<div>
+			<h4>Phone</h4>
+			<p>Lorem Ipsum<p>
+			
+			<h4>Email</h4>
+			<p>Lorem Ipsum</p>
 
-		<!-- Honeypot Spam Protection -->
-		<input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-		<!-- Custom Confirmation / Success Page -->
-		<!-- <input type="hidden" name="redirect" value="https://mywebsite.com/thanks.html"> -->
-
-		<button type="submit">Submit Form</button>
-
-	</form>
-</div>
+			<h4>Anything else.</h4>
+			<p>Lorem Ipsum</p>
+		</div>
+	</div>
+</section>
 
 <div class="FAQ">
 	<h2> Frequently Asked Questions </h2>
@@ -79,17 +103,9 @@ const FAQs = [
 	{% endfor %}
 </div>
 
-<div class="Contact Information">
-	<h1> Contact Information </h1>
+<script>
+	document.getElementById('input-message').onkeyup = function () {
+		document.getElementById('input-message-count').innerHTML = (500 - this.value.length) + "/500 </br>characters remaining";
+	};
+</script>
 
-	<div>
-		<h4>Phone</h4>
-		<p>Lorem Ipsum<p>
-		
-		<h4>Email</h4>
-		<p>Lorem Ipsum</p>
-
-		<h4>Anything else.</h4>
-		<p>Lorem Ipsum</p>
-	</div>
-</div>

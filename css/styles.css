@@ -27,6 +27,7 @@
   /*.5rem = 8px | 1rem = 16px ...*/
   --body-font: "Onest", sans-serif;
   --normal-font-size: .938rem;
+  --small-font-size: .875rem;
 
   --header-font: "Unbounded", sans-serif;
 
@@ -385,6 +386,7 @@ footer {
   align-items: center;
   gap: 8px;
   border-radius: 60px;
+  border: none;
 
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
@@ -396,6 +398,9 @@ footer {
 }
 .btn.primary:hover {
   background-color: var(--bright-violet-colour);
+}
+.btn.primary[type=submit] {
+  align-self: flex-end;
 }
 
 .btn.secondary {
@@ -880,6 +885,97 @@ picture:has(.divider-hr){
     transition: top .3s;
   }
 }
+
+/*#region Inputs*/
+
+form {
+  max-width: 30em;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: var(--normal-font-size);
+  font-family: var(--body-font);
+  color: var(--text-dark-colour);
+  font-weight: bold;
+
+  display: inline-flex;
+  padding-bottom: 12px;
+}
+
+label.below {
+  font-size: var(--small-font-size);
+  padding-top: 8px;
+}
+
+label.below.right {
+  align-self:flex-end;
+  text-align: end;
+}
+
+input {
+  font-size: var(--normal-font-size);
+  font-family: var(--body-font);
+  color: var(--text-dark-colour);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 30em;
+  padding: 12px;
+
+  border: 2px solid var(--violet-colour);
+  border-radius: 0.25rem;
+  background-color: var(--text-light-colour);
+  cursor: pointer;
+}
+
+.text-area-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 30em;
+}
+
+textarea {
+  font-size: var(--normal-font-size);
+  font-family: var(--body-font);
+  color: var(--text-dark-colour);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 30em;
+  min-height: 200px;
+  padding: 12px;
+
+  border: 2px solid var(--violet-colour);
+  border-radius: 0.25rem;
+  background-color: var(--text-light-colour);
+  cursor: pointer;
+
+  resize: vertical;
+}
+
+/*#endregion Inputs*/
+
+/*#region Checkboxes*/
+
+input[type=checkbox] {
+  max-width: 24px;
+  color: var(--bright-purple-colour);
+}
+
+.check-with-desc {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+/*#endregion Checkboxes*/
 
 /*CUSTOM DROPDOWNS*/
 
