@@ -140,7 +140,7 @@ export default async function(eleventyConfig) {
 	eleventyConfig.setFrontMatterParsingOptions({ excerpt: true });
 	// Add a markdown "md" filter for the excerpts
 	eleventyConfig.addFilter("md", function (content = "") {
-		return markdownIt({ html: true }).render(content);
+		return markdownIt({ html: true}).render(content);
 	});
 
 	//Auto-prefix for absolute URLs
@@ -152,6 +152,7 @@ export default async function(eleventyConfig) {
 		itemsCollection: 'news',
 		perPageCount: 2
 	});
+
 
 	// Features to make your build faster (when you need them)
 
