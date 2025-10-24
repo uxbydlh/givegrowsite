@@ -507,6 +507,19 @@ ul.list-bullet li+li {
   margin-top: 0.5rem;
 }
 
+ul.icon-bullet {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+ul.icon-bullet li{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
 /*#endregion Lists*/
 
 /*#region Dividers & Diagrams*/

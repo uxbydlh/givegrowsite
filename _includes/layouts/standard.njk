@@ -5,17 +5,26 @@ layout: layouts/base.njk
         <div class="hero">
             <div class="heroLeft">
                 {% if heroUpperHeading %}
-                <h2>{{ heroUpperHeading }}</h2>
+                <h2>{{ heroUpperHeading}}</h2>
                 {% endif %}
                 <h1>{{ title }}</h1>
-                <h3>{{ subheading }}</h3>
+                <h3>{{ subheading | safe}}</h3>
                 {% if heroBtn %}
-                <a href="{{heroBtn.link | toAbsoluteUrl }}" class="btn secondary hug-content">
-                    {{heroBtn.txt}}
-                    {% if heroBtn.icon %}
-                    <i class="{{heroBtn.icon}}"></i>
+                    {% if heroBtn.sectionLink %}
+                        <a href="{{heroBtn.sectionLink}}" class="btn secondary hug-content">
+                            {{heroBtn.txt}}
+                            {% if heroBtn.icon %}
+                            <i class="{{heroBtn.icon}}"></i>
+                            {% endif %}
+                        </a>
+                    {% else %}
+                        <a href="{{heroBtn.link | toAbsoluteUrl }}" class="btn secondary hug-content">
+                            {{heroBtn.txt}}
+                            {% if heroBtn.icon %}
+                            <i class="{{heroBtn.icon}}"></i>
+                            {% endif %}
+                        </a>
                     {% endif %}
-                </a>
                 {% endif %}
             </div>
             <div class="heroRight">

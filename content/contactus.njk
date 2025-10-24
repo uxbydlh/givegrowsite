@@ -5,9 +5,31 @@ const eleventyNavigation = {
 };
 
 const title = "Contact Us";
-const subheading = "Lorem Ipsum Dolor. Replace this with something meaningful for the Contact Us page.";
-const heroImagePath = "../assets/images/hero/Hero-Contact.webp"
-const heroBtn = "Check Our FAQ";
+const subheading = "To learn more about our work, please feel free to get in touch. <br><br> Whether you want to volunteer, sign up for tutoring, or just ask a question, we're ready to hear from you! <br><br> Got a question? Check out our FAQ - we may have already answered your query!";
+const heroImagePath = "../assets/images/hero/Hero-Contact.webp";
+const heroBtn = {
+	sectionLink: "#FAQ",
+	txt: "Visit FAQ",
+	icon: "ri-arrow-right-line"
+};
+
+const contactInfo = [
+	{
+		type: "Phone",
+		info: "PLACEHOLDER PHONE NUMBER",
+		icon: "ri-phone-fill"
+	},
+	{
+		type: "Email",
+		info: "PLACEHOLDER EMAIL",
+		icon: "ri-mail-line"
+	},
+	{
+		type: "PLACEHOLDER ADDITIONAL",
+		info: "PLACEHOLDER DESCRIPTION",
+		icon: "ri-seedling-fill"
+	}
+];
 
 const FAQs = [
 	{
@@ -78,22 +100,27 @@ const FAQs = [
 				<button class="btn primary" type="submit">Submit Form<i class="ri-arrow-right-line"></i></button>
 			</form>
 		</div>
-		<div class="row-column text">
+		<div class="row-column text" type="contact-info">
 			<h1> Contact Information </h1>
-			<div>
-			<h4>Phone</h4>
-			<p>Lorem Ipsum<p>
-			
-			<h4>Email</h4>
-			<p>Lorem Ipsum</p>
-
-			<h4>Anything else.</h4>
-			<p>Lorem Ipsum</p>
+			<ul class="icon-bullet">
+				{% for contact in contactInfo %}
+				<li>
+					<i class="{{contact.icon}} ri-xl"></i>
+					<div>
+						<label for="{{contact.type}}"><h3>{{contact.type}}</h3></label>
+						<p id="{{contact.type}}">{{contact.info}}</p>
+					</div>
+				</li>
+				{% endfor %}
+			</ul>
+			<br>
+			<h2>Got a question?</h2>
+			<p>Before getting in touch, consider visiting our <a href="#FAQ" class="inline">FAQ</a> - we may have already answered your query!</p>
 		</div>
 	</div>
 </section>
 
-<div class="FAQ">
+<section id="FAQ" class="FAQ">
 	<h2> Frequently Asked Questions </h2>
 	{% for faq in FAQs%}
 		<div class="expand-box" id="{{faq.id}}">
@@ -101,7 +128,7 @@ const FAQs = [
 			<p>{{faq.answer}}</p>
 		</div>
 	{% endfor %}
-</div>
+</section>
 
 <script>
 	document.getElementById('input-message').onkeyup = function () {
