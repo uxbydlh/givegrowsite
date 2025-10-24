@@ -123,10 +123,10 @@ const FAQs = [
 <section id="FAQ" class="FAQ">
 	<h2> Frequently Asked Questions </h2>
 	{% for faq in FAQs%}
-		<div class="expand-box" id="{{faq.id}}">
-			<h3>{{faq.question}}</h3>
+		<details class="expand-box" id="{{faq.id}}">
+			<summary><h3>{{faq.question}}</h3></summary>
 			<p>{{faq.answer}}</p>
-		</div>
+		</details>
 	{% endfor %}
 </section>
 
