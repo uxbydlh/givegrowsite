@@ -85,7 +85,7 @@ answer: `
 <section class="centre" id="contact-us">
 	<div class="section-row">
 		<div class="row-column text">
-			<h1>Contact Form</h1>	
+			<h2>Contact Form</h2>	
 			<!--from https://web3forms.com/ -->
 			<form action="https://api.web3forms.com/submit" method="POST">
 
@@ -128,7 +128,7 @@ answer: `
 			</form>
 		</div>
 		<div class="row-column text" type="contact-info">
-			<h1> Contact Information </h1>
+			<h2> Contact Information </h2>
 			<ul class="icon-bullet">
 				{% for contact in contactInfo %}
 				<li>
@@ -148,15 +148,17 @@ answer: `
 </section>
 
 <section id="FAQ" class="FAQ">
-	<h2> Frequently Asked Questions </h2>
-	{% for faq in FAQs%}
-		<details class="expand-box" id="{{faq.id}}">
-			<summary><h3>{{faq.question}}</h3></summary>
-			<div>
-				{{ faq.answer | md  | safe}}
-			</div>
-		</details>
-	{% endfor %}
+	<h1> Frequently Asked Questions </h1>
+	<div class="faq-list">
+		{% for faq in FAQs%}
+			<details class="expand-box" id="{{faq.id}}" name="faq-question">
+				<summary><h3>{{faq.question}}</h3><i class="ri-add-line"></i></summary>
+				<div class="faq-answer">
+					{{ faq.answer | md  | safe}}
+				</div>
+			</details>
+		{% endfor %}
+	</div>
 </section>
 
 <script>
