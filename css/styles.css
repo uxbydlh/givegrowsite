@@ -278,7 +278,6 @@ main:first-child {
     gap: 1rem;
   }
 }
-
 /*#endregion Banner*/
 
 /*#region Testimonials*/
@@ -1243,6 +1242,52 @@ article p {
 }
 
 /*#endregion Policies*/
+
+/*#region Tutors*/
+.tutor-list {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.tutor-card {
+  border: 2px solid var(--bright-purple-colour);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  padding-bottom: 24px;
+}
+
+.tutor-card img{
+  max-width: 160px;
+  max-height: 160px;
+  border-radius: 12px;
+}
+
+.tutor-name {
+  font-weight: 700;
+  font-size: large;
+}
+
+.tutor-card ul {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tutor-card li {
+  padding: 4px 8px;
+  border-radius: 24px;
+  background-color: var(--pink-colour);
+}
+/*#endregion Tutors*/
 
 /*#region FAQ*/
 
