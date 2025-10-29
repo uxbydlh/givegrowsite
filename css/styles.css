@@ -281,6 +281,50 @@ main:first-child {
 
 /*#endregion Banner*/
 
+/*#region Testimonials*/
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  text-align: center;
+
+  width: 100%;
+  padding: 64px 24px;
+  gap: 24px;
+
+  background-color: var(--pink-colour);
+}
+
+.testimonial q {
+  font-family: var(--header-font);
+  font-size: x-large;
+  font-weight: 700;
+}
+
+.testimonial p {
+  max-width: 100%;
+  font-size: large;
+  font-weight: 700;
+}
+
+.testimonial a {
+  max-width: fit-content;
+  align-self: center;
+}
+
+@media screen and (max-width: 600px) {
+  .testimonial q {
+    font-size: large;
+  }
+
+  .testimonial p {
+    font-size: medium;
+  }
+}
+
+/*#endregion Testimonials*/
+
 /*#region Sections*/
 
 section {
