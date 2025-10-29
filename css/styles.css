@@ -382,6 +382,7 @@ section.violet {
 
 .row-column.text {
   align-items: flex-start;
+  min-width: 9.375em;
 }
 
 .row-column.image {
