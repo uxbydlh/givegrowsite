@@ -1303,3 +1303,55 @@ details[open] .faq-answer {
 
 /*#endregion FAQ*/
 
+/*#region Footer*/
+
+footer {
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap-reverse;
+
+  width: 100%;
+  padding-top: 24px;
+  padding-bottom: 64px;
+  gap: 24px;
+
+  background-color: var(--deep-purple-colour);
+  color: var(--text-light-colour);
+  font-size: 1rem;
+}
+
+.logo-copyright {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.logo-copyright img {
+  max-width: 100%;
+  height: auto;
+}
+
+.footer-links {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 32px;
+}
+
+.footer-links a {
+  color: var(--text-light-colour);
+}
+
+.footer-links a:active {
+  color: var(--text-light-colour);
+}
+
+/*#endregion Footer*/
