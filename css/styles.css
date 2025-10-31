@@ -123,6 +123,15 @@ main:first-child {
   margin-top: 0;
 }
 
+.invisible {
+  visibility: hidden;
+}
+
+@media screen and (max-width: 700px) {
+  .invisible {
+    visibility: collapse;
+  }
+}
 
 /*#endregion base*/
 
@@ -246,8 +255,49 @@ main:first-child {
 
 /*#endregion Hero*/
 
-/*#region Banner*/
+/*#region Subpage Banner*/
 
+.subpage-banner{
+    /*Layout*/
+  display: flex;
+  flex-direction: row;
+  justify-content:space-between;
+  align-items: center;
+  align-self: stretch;
+  gap: 24px;
+  padding: 24px 24px;
+  /*Style*/
+  background: var(--deep-purple-colour);
+  color: var(--text-light-colour);
+}
+
+.subpage-banner h1 {
+  flex-grow: 1;
+  text-align: center;
+  color: var(--text-light-colour);
+}
+
+.subpage-banner a {
+  color: var(--text-light-colour);
+}
+
+.banner-text {
+  width: 100%;
+  align-content: center;
+  text-align: center;
+}
+
+@media screen and (max-width: 700px) {
+  .subpage-banner {
+    flex-direction: column-reverse;
+    gap: 1rem;
+  }
+}
+
+
+/*#endregion Subpage Banner*/
+
+/*#region Banner*/
 .banner {
   /*Layout*/
   display: flex;

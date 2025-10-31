@@ -1,0 +1,36 @@
+---js
+const layout = "layouts/subpage.njk";
+
+const eleventyNavigation = {
+	key: "Our Tutors",
+	parent: "Tutors"
+};
+
+const title = "Meet Our Tutors";
+const subheading = "Lorem Ipsum Dolor. Replace this with some meaningful text for tutors.";
+const heroImagePath = "../assets/images/hero/Hero-Tutors.webp"
+
+const testimonialQuote = "Testimonial quote from a tutor, or quote from article in here";
+const testimonialSource = "Whoever or whatever this quote is from.";
+---
+
+<section class="centre">
+	<ul class="tutor-list">
+		{% for tutor in tutors%}
+			<li class="tutor-card">
+				<div class="tutor-photo">
+					<img src="{{tutor.photo}}"/>
+				</div>
+				<p class="tutor-name">{{tutor.name}}</p>
+				<ul>
+					{% for subject in tutor.subjects %}
+					<li>{{subject}}</li>
+					{% endfor %}
+				</ul>
+			</li>
+		{% endfor %}
+	</ul>
+	<div class="section-row">
+		<a class="btn primary">Become a Volunteer Tutor</a>
+	</div>
+</section>
