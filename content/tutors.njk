@@ -82,7 +82,8 @@ const modelCards = [
 	<h1>Meet Our Tutors</h1>
 	<p>Statement about the benefits of volunteering.</p>
 	<ul class="tutor-list">
-		{% for tutor in tutors%}
+		{%set tutorList = tutors | shuffle %}
+		{% for tutor in tutorList.slice(0,4) %}
 			<li class="tutor-card">
 				<div class="tutor-photo">
 					<img src="{{tutor.photo}}"/>
