@@ -70,9 +70,15 @@ const tutorSect = {
 };
 const tutorBtns = [
 	{
+		btnType: "primary",
 		btnText: "Join us",
-		btnLink: "#wip"
+		btnLink: "volunteer-with-us"
 	},
+	{
+		btnType: "secondary",
+		btnText: "More Information",
+		btnLink: "tutors"
+	}
 ];
 
 const studentSect = {
@@ -145,9 +151,11 @@ const newsBtn = {
 				{%endfor%}
 			</ul>
 			<b>If you are interested in being a part of our mission, please reach out to <a class="inline" href="mailto:Give.and.grow.cic@gmail.com">Give.and.grow.cic@gmail.com</a></b>
+			<div class="btn-row-inline">
 			{% for btn in tutorBtns %}
-				<a class="btn primary" href="{{btn.btnLink}}">{{btn.btnText}}</a>
+				<a class="btn {{btn.btnType}}" href="{{btn.btnLink}}">{{btn.btnText}}</a>
 			{% endfor %}
+			</div>
 		</div>
 		<div class ="row-column image">
 			<img src="../assets/images/home/Tutors-Section-Image.webp" alt="A student and tutor talk to eachother, surrounded by doodles and held by a drawing of a hand.">
