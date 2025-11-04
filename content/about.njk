@@ -72,7 +72,7 @@ testimonialSource: Whoever or whatever this quote is from.
             </p>
         </div>
     </div>
-    <a href="#WIP" class="btn primary"><i class="ri-service-fill"></i>Donate</a>
+    <a href="https://donate.stripe.com/eVqbJ16YggWiaA85l70co00" class="btn primary"><i class="ri-service-fill"></i>Donate</a>
 </section>
 
 <section id="Policy Section">
@@ -80,15 +80,25 @@ testimonialSource: Whoever or whatever this quote is from.
     <ol class="policy-list">
         {% for policy in collections.policies %}
         <li class="policy-card">
-            <a href="{{policy.url}}" class="policy-card-link">
+            <a href="{{policy.url | toAbsoluteUrl }}" class="policy-card-link">
                 <img src='{{policy.data.blob.src}}' alt="">
             </a>
             <div>
                 <h3>{{policy.data.title}}</h3>
-                <p>{{policy.data.subheading}}</h3>
-                <a class="btn transparent" href="{{policy.url}}">Read More<i class="ri-arrow-right-line"></button>
+                <p>{{policy.data.subheading}}</p>
+                <a class="btn transparent" href="{{policy.url | toAbsoluteUrl }}">Read More<i class="ri-arrow-right-line"></button>
             </div>
         </li>
         {% endfor %}
+        <li class="policy-card">
+            <a href="{{'contactus/#FAQ' | toAbsoluteUrl }}" class="policy-card-link">
+                <img src='../assets/images/about/Blob-FAQ.webp' alt="">
+            </a>
+            <div>
+                <h3>FAQ</h3>
+                <p></p>
+                <a class="btn transparent" href="{{'contactus/#FAQ' | toAbsoluteUrl }}">Read More<i class="ri-arrow-right-line"></button>
+            </div>
+        </li>
     </ol>
 </section>
