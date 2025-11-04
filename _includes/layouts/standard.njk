@@ -36,6 +36,9 @@ layout: layouts/base.njk
         <div class="content">
             {{ content | safe }}
 
+            {% if noDonate %}
+            <!--Nothing-->
+            {% else %}
             <section class= "centre violet">
                 <div class="section-row">
                     <div class="row-column image">
@@ -56,7 +59,7 @@ layout: layouts/base.njk
                     </div>
                 </div>
             </section>
-        
+            {% endif %}
         </div>
         
         <script src="" async defer></script>
