@@ -1504,3 +1504,26 @@ footer {
 }
 
 /*#endregion Footer*/
+
+/*EXTERNAL EMBED - LINKEDIN FEED*/
+/*#region LinkedInFeed*/
+
+/*Centre the posts*/
+.tb_hc_post_container.tb_post_container_qr {
+  justify-content: center;
+}
+
+/*Remove the review box*/
+.tb_hc_post_container > div:first-child:has(.fixed-qr-card) {
+  display: none;
+}
+
+.tb_onsite_upload_btn {
+  display: none;
+}
+
+.tb_hc_post_slider {
+  padding: 0;
+}
+
+/*#endregion LinkedInFeed*/
