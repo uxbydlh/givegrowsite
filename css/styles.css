@@ -500,7 +500,7 @@ footer {
 }
 
 .btn.secondary {
-  background-color: var(--white-colour);
+  background-color: var(--text-light-colour);
   color: var(--text-dark-colour);
 }
 .btn.secondary:hover {
