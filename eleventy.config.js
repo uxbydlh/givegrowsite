@@ -13,6 +13,9 @@ import markdownIt from "markdown-it";
 //dynamic categories plugin from bryan robinson
 import dynamicCategories from "eleventy-plugin-dynamic-categories";
 
+//pdf embed plugin from raymondcamden
+import pluginPDFembed from "eleventy-plugin-pdfembed";
+
 //Ensure urls are converted to use site base (for images, navigation, etc.)
 import metadata from "./_data/metadata.js";
 const toAbsoluteUrl = (url) => {
@@ -151,6 +154,11 @@ export default async function(eleventyConfig) {
 		categoryVar: 'categories',
 		itemsCollection: 'news',
 		perPageCount: 2
+	});
+
+	//PDF embed plugin
+	eleventyConfig.addPlugin(pluginPDFembed, {
+		key: '2e45665c31ec4cf5b22c18d63cdebf2a'
 	});
 
 
