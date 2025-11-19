@@ -24,7 +24,7 @@ const modelCards = [
 		bulletPoints: [
 			"Supports students let down by traditional aid.",
 			"Eligibility determined on a case-by-case basis with full confidentiality",
-			"Accessing support shouldn't depend on paperwork privilege or luck"
+			"Accessing support doesn't depend on paperwork privilege or luck"
 		],
 		image: "../assets/images/students/blob-afford.webp",
 		altTxt: ""
@@ -32,7 +32,6 @@ const modelCards = [
 	{
 		head: "Progress Over Profits",
 		bulletPoints: [
-			"Our model is self-funding - donations help us, but we don't entirely rely on them.",
 			"Tutors gain real experience working with students and are provided with relevant, NTP-based training.",
 			"We have a trust-based system, which means students can get the help they need without being held back by countless forms."
 		],
@@ -42,7 +41,7 @@ const modelCards = [
 	{
 		head: "Community Support",
 		bulletPoints: [
-			"This initiative works through the kindness of paying students who choose to help other students grow with them.",
+			"This initiative works through the kindness of donors and volunteers who choose to help our students grow",
 			"Our tutors are mission-driven, and mainly comprised of fellow university students seeking work experience.",
 			"We strive to create a supportive culture of mutual aid and learning together."
 		],
@@ -50,15 +49,22 @@ const modelCards = [
 		altTxt: ""
 	}	
 ];
+
+const tutorSect = {
+	statement: "Our tutors are passionate, dedicated young people looking to help others like them thrive in their education.",
+	signUp: "Just fill out our eligibility form to sign up - when you do, we'll match you with one of our tutors so you can start learning in a way that best suits you."
+};
+
+const costSect = {
+	statement: "Give and Grow is a community-driven initiative and our learning resources are <u>completely free</u>.",
+	review: "If traditional support systems haven't worked for you, we are here to offer entirely free education support - regardless of your financial situation. <br><br> <b>No documentation or special references required</b> - we just need you to answer a few questions about why you would benefit from our services."
+};
 ---
 
 <section class="centre">
 	<h1>How does our model work for you?</h1>
-	<p>
-		Statement about how this model allows you to provide the best possible tutoring 
-		you can at an affordable price. It lets you pay tutors while allowing you to serve 
-		those who cannot afford it, while also providing a better deal for those who can.
-	</p>
+	<p>Our community-driven initiative works with volunteer tutors to keep our services running <b>at no cost to you.</b></p>
+	<p>Find out more below.</p>
 	<ul class="card-list">
 		{% for card in modelCards %}
 		<li>
@@ -83,9 +89,9 @@ const modelCards = [
 	<div class="section-row image-right">
 		<div class="row-column text">
 			<h2>I need a tutor!</h2>
-			<b>Statement about our tutors - what kind of people are they.</b>
-			<p>Statement about how it is easy to sign up</p>
-			<a href="#WIP" class="btn primary">Sign Up</a>
+			<b>{{tutorSect.statement}}</b>
+			<p>{{tutorSect.signUp}}</p>
+			<a href="{{'students/get-assessed' | toAbsoluteUrl }}" class="btn primary">Sign Up</a>
 		</div>
 		<div class="row-column image">
 			<img src="../assets/images/students/Need-A-Tutor.webp" alt="Student looking to a drawing of a thought bubble on her right.">
@@ -98,10 +104,8 @@ const modelCards = [
 		</div>
 		<div class="row-column text">
 			<h2>Concerned about costs?</h2>
-			<b>Statement about how we try to find the right financial fit for everybody.</b>
-			<p>Statement about how we review things on an individual basis, so it doesn't matter
-				if you have been rejected by other student benefit systems.
-			</p>
+			<b>{{costSect.statement | safe}}</b>
+			<p>{{costSect.review | safe}}</p>
 			<a href="{{'students/get-assessed' | toAbsoluteUrl }}" class="btn primary">Get Assessed</a>
 		</div>
 	</div>
