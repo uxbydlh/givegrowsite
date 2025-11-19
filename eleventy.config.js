@@ -96,7 +96,7 @@ export default async function(eleventyConfig) {
 	});
 
 	//Adding an images folder
-	eleventyConfig.addPassthroughCopy("/assets/images");
+	eleventyConfig.addPassthroughCopy("/assets/images/logo");
 
 	// Image optimization: https://www.11ty.dev/docs/plugins/image/#eleventy-transform
 	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
