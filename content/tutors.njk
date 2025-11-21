@@ -66,8 +66,10 @@ const modelCards = [
 		{% endfor %}
 	</ul>
 	<p>It's easy to sign up! All we need is an <b>enhanced DBS check</b>, covered by us.</p>
-	<a href="#WIP" class="btn primary">Sign Up</a>
-	<a href="{{'contactus/#FAQ' | toAbsoluteUrl}}" class="btn secondary">Visit Our FAQ</a>
+	<div class="section-row">
+		<a href="#WIP" class="btn primary">Sign Up</a>
+		<a href="{{'contactus/#FAQ' | toAbsoluteUrl}}" class="btn secondary">Visit Our FAQ</a>
+	</div>
 </section>
 
 <div class="testimonial">
@@ -78,7 +80,7 @@ const modelCards = [
 
 <section class="centre">
 	<h1>Meet Our Tutors</h1>
-	<p>Statement about the benefits of volunteering.</p>
+	<p>Meet our dedicated team of volunteer tutors who are passionate about teaching and learning</p>
 	<ul class="tutor-list">
 		{%set tutorList = tutors | shuffle %}
 		{% for tutor in tutorList.slice(0,4) %}
@@ -100,3 +102,6 @@ const modelCards = [
 		<a class="btn secondary">Become a Volunteer Tutor</a>
 	</div>
 </section>
+
+{#TODO: Add links to or embeds of tutor sign-up forms #}
+{#TODO: Remove segments unsuitable for release such as testimonials and sub-pages and meet the tutors section #}
