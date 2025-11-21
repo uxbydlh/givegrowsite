@@ -1527,3 +1527,10 @@ footer {
 }
 
 /*#endregion LinkedInFeed*/
+
+/*EXTERNAL EMBED - STUDENT ASSESSMENT FORM*/
+/*#region StudentAssessment*/
+div:has(.embedded-google-form) {
+  height: 80vh;
+}
+/*#endregion StudentAssessment*/
