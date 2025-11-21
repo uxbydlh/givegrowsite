@@ -5,7 +5,7 @@ const eleventyNavigation = {
 };
 
 const title = "Tutors";
-const subheading = "Lorem Ipsum Dolor. Replace this with some meaningful text for tutors.";
+const subheading = "Our volunteer tutors are dedicated, young people who want to help other young people succeed on their learning journeys. <br><br> Sound like you? Apply with us today, and gain important work experience while you help others.";
 const heroImagePath = "../assets/images/hero/Hero-Tutors.webp"
 
 const testimonialQuote = "Testimonial quote from a tutor, or quote from article in here";
@@ -15,9 +15,9 @@ const modelCards = [
 	{
 		head: "Work Experience",
 		bulletPoints: [
-			"Supports students let down by traditional aid.",
-			"Eligibility determined on a case-by-case basis with full confidentiality",
-			"Accessing support shouldn't depend on paperwork privilege or luck"
+			"Stand out among other applicants - add your time spent tutoring with us to your CV",
+			"We can provide you with a character reference for your future applications",
+			"Improve key leadership skills such as communication, problem-solving and organisation"
 		],
 		image: "../assets/images/tutors/blob-work.webp",
 		altTxt: ""
@@ -25,9 +25,9 @@ const modelCards = [
 	{
 		head: "Help Others",
 		bulletPoints: [
-			"Our model is self-funding - donations help us, but we don't entirely rely on them.",
-			"Tutors gain real experience working with students and are provided with relevant, NTP-based training.",
-			"We have a trust-based system, which means students can get the help they need without being held back by countless forms."
+			"When you work with us, you help other young people on their learning path",
+			"Make a positive impact on someone's life",
+			"Gain experience as a mentor for another young person"
 		],
 		image: "../assets/images/tutors/blob-community.webp",
 		altTxt: ""
@@ -35,9 +35,9 @@ const modelCards = [
 	{
 		head: "Community Growth",
 		bulletPoints: [
-			"This initiative works through the kindness of paying students who choose to help other students grow with them.",
-			"Our tutors are mission-driven, and mainly comprised of fellow university students seeking work experience.",
-			"We strive to create a supportive culture of mutual aid and learning together."
+			"Meet new people studying similar subjects to yourself",
+			"Grow with your students and deepen the knowledge you have of your subject by teaching it",
+			"Gain a greater sense of confidence in your abilities along side your fellow tutors and students"
 		],
 		image: "../assets/images/tutors/blob-growth.webp",
 		altTxt: ""
@@ -47,11 +47,7 @@ const modelCards = [
 
 <section class="centre">
 	<h1>Why Volunteer with Us?</h1>
-	<p>
-		Statement about how this model allows you to provide the best possible tutoring 
-		you can at an affordable price. It lets you pay tutors while allowing you to serve 
-		those who cannot afford it, while also providing a better deal for those who can.
-	</p>
+	<p>When you volunteer to tutor with us, you not only help others - you help yourself too!</p>
 	<ul class="card-list">
 		{% for card in modelCards %}
 		<li>
@@ -69,7 +65,9 @@ const modelCards = [
 		</li>
 		{% endfor %}
 	</ul>
-	<a href="#WIP" class="btn primary">Visit Our FAQ</a>
+	<p>It's easy to sign up! All we need is an <b>enhanced DBS check</b>, covered by us.</p>
+	<a href="#WIP" class="btn primary">Sign Up</a>
+	<a href="{{'contactus/#FAQ' | toAbsoluteUrl}}" class="btn secondary">Visit Our FAQ</a>
 </section>
 
 <div class="testimonial">
