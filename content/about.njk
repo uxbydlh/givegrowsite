@@ -71,6 +71,35 @@ testimonialSource: Whoever or whatever this quote is from.
     <a href="https://donate.stripe.com/eVqbJ16YggWiaA85l70co00" class="btn primary"><i class="ri-service-fill"></i>Donate</a>
 </section>
 
+<section class="centre">
+	<h1>Meet The Team</h1>
+	<p>Meet our dedicated volunteers working to keep Give and Grow running!</p>
+	<ul class="tutor-list">
+		{%set volList = volunteers | shuffle %}
+		{% for volunteer in volList.slice(0,4) %}
+			<li class="tutor-card">
+				<div class="tutor-photo">
+					<img src="{{volunteer.photo | toAbsoluteUrl}}"/>
+				</div>
+				<p class="tutor-name">{{volunteer.name}}</p>
+				<ul>
+					{% for role in volunteer.roles %}
+					<li>{{role}}</li>
+					{% endfor %}
+				</ul>
+                <q>
+                    <i class="ri-double-quotes-l"></i>
+                    <b>{{volunteer.quote}}</b>
+                </q>
+			</li>
+		{% endfor %}
+	</ul>
+	<div class="section-row">
+		<a class="btn primary"> View More Tutors </a>
+		<a class="btn secondary">Become a Volunteer Tutor</a>
+	</div>
+</section>
+
 <section class="centre" id="Policy Section">
     <h1>Policies</h1>
     <ol class="policy-list">

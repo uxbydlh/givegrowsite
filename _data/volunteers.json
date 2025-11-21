@@ -1,0 +1,20 @@
+[
+    {
+        "name":"Stefan",
+        "photo":"assets/images/about/volunteers/stefan.png",
+        "roles":["Project Coordinator"],
+        "quote": "I joined Give and Grow because the mission focuses on students who get overlooked by the system. I want to be part of work that actually impacts people's lives and make a difference for the greater good"
+    },
+    {
+        "name":"Eva M",
+        "photo":"https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg",
+        "roles":["placeholder-role", "placeholder-role-2"],
+        "quote": "Placeholder Quote"
+    },
+    {
+        "name":"Dorian H",
+        "photo":"https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg",
+        "roles":["brand design", "web dev"],
+        "quote": "I love it when I know my work can genuinely make a difference in the lives of others - that's why I'm so proud to be volunteering with Give and Grow."
+    }
+]
