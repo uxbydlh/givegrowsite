@@ -86,6 +86,9 @@ testimonialSource: Whoever or whatever this quote is from.
 					{% for role in volunteer.roles %}
 					<li>{{role}}</li>
 					{% endfor %}
+                    {% if volunteer.linkedIn %}
+                    <li class="btn primary"><a href="{{volunteer.linkedIn}}"><i class="ri-linkedin-fill"></i></a></li>
+                    {% endif %}
 				</ul>
                 <q>
                     <i class="ri-double-quotes-l"></i>
@@ -95,8 +98,8 @@ testimonialSource: Whoever or whatever this quote is from.
 		{% endfor %}
 	</ul>
 	<div class="section-row">
-		<a class="btn primary"> View More Tutors </a>
-		<a class="btn secondary">Become a Volunteer Tutor</a>
+		<a class="btn primary"> See All </a>
+		<a class="btn secondary">Volunteer With Us</a>
 	</div>
 </section>
 

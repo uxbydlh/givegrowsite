@@ -1347,6 +1347,10 @@ article p {
   background-color: var(--pink-colour);
 }
 
+.tutor-card li i {
+  color: var(--text-light-colour);
+}
+
 .tutor-card q {
   quotes: none;
 
