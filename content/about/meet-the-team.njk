@@ -11,7 +11,7 @@ const subheading = "Meet our dedicated volunteers, working hard to keep Give and
 ---
 
 <section class="centre">
-		<ul class="tutor-list">
+	<ul class="tutor-list">
 		{%set volList = volunteers | shuffle %}
 		{% for volunteer in volList %}
 			<li class="tutor-card">
@@ -37,4 +37,7 @@ const subheading = "Meet our dedicated volunteers, working hard to keep Give and
 			</li>
 		{% endfor %}
 	</ul>
+	<h3>Think your name could be here?</h3>
+	<p>Volunteer with us! We're always looking to work with new people. See what roles we have open at the link below.</p>
+	<a class="btn primary" href="https://reachvolunteering.org.uk/org/give-and-grow-cic" target="_blank" rel="noopener noreferrer">View Open Roles</a>
 </section>
