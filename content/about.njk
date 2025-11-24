@@ -87,7 +87,10 @@ testimonialSource: Whoever or whatever this quote is from.
 					<li>{{role}}</li>
 					{% endfor %}
                     {% if volunteer.linkedIn %}
-                    <li class="btn primary"><a href="{{volunteer.linkedIn}}"><i class="ri-linkedin-fill"></i></a></li>
+                    <li class="btn primary"><a href="{{volunteer.linkedIn}}" target="_blank" rel="noopener noreferrer"><i class="ri-linkedin-fill"></i></a></li>
+                    {% endif %}
+                    {% if volunteer.website %}
+                    <li class="btn primary"><a href="{{volunteer.website}}" target="_blank" rel="noopener noreferrer"><i class="ri-global-line"></i></a></li>
                     {% endif %}
 				</ul>
                 <q>
