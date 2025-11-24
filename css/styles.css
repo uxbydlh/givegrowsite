@@ -1298,7 +1298,7 @@ article p {
   width: 100%;
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 0.333fr));
   gap: 24px;
 }
 
@@ -1310,8 +1310,7 @@ article p {
   align-items: center;
   justify-content: start;
   gap: 12px;
-  padding: 12px;
-  padding-bottom: 24px;
+  padding: 24px;
 }
 
 .tutor-photo {

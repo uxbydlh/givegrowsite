@@ -1,0 +1,45 @@
+---js
+const layout = "layouts/subpage.njk";
+
+const eleventyNavigation = {
+	key: "Volunteer with Us",
+	parent: "About"
+};
+
+const title = "Volunteer With Us";
+const subheading = "We couldn't do what we do without support from our volunteers. Together we make a difference in students lives - and you can too! Become a volunteer today.";
+
+const rolesToFill = [
+	{
+		role: "Safeguarding Officer Designated Lead",
+		location: "Remote: Welwyn GARDEN city",
+		hours: "0-5 hours per month",
+		requirements: ["Recognised safeguarding training.e.g. NSPCC, EduCare, Local Authority DSL training).", "Demonstrable experience in safeguarding roles, ideally within education, healthcare, or community settings."],
+		deadline: "27 January 2026",
+		link: "https://reachvolunteering.org.uk/opp/safeguarding-officer-designated-lead-0"
+	}
+];
+---
+
+<section class="centre">
+	<h2>Get Involved</h2>
+	<h3>Looking to make an impact on the lives of young students? Look no further. We have so many volunteering opportunities available.</h3>
+	<p>Right now, we are looking to fill the following roles:</p>
+	<ul class="tutor-list">
+		<li class="tutor-card">
+		{% for role in rolesToFill %}
+			<h3>{{role.role}}</h3>
+			<ul>
+				<li>{{role.location}}</li>
+				<li>{{role.hours}}</li>
+			</ul>
+			<h4>Requirements</h4>
+			{% for req in role.requirements %}
+				<p>{{req}}</p>
+			{% endfor %}
+				<a class="btn primary" href="{{role.link | toAbsoluteUrl }}">View Role<i class="ri-arrow-right-line"></a>
+				<b>Deadline: {{role.deadline}}</b>
+		{% endfor %}
+		</li>
+	</ul>
+</section>
