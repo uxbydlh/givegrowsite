@@ -516,10 +516,25 @@ footer {
   font-size: var(--normal-font-size);
 }
 
+.smallBtn {
+  display: flex;
+  padding: 4px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 60px;
+  border: none;
+
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+}
+
+.smallBtn.primary,
 .btn.primary {
   background-color: var(--bright-purple-colour);
   color: var(--text-light-colour);
 }
+.smallBtn.primary:hover,
 .btn.primary:hover {
   background-color: var(--bright-violet-colour);
 }
@@ -527,20 +542,24 @@ footer {
   align-self: flex-end;
 }
 
+.smallBtn.secondary,
 .btn.secondary {
   background-color: var(--text-light-colour);
   color: var(--text-dark-colour);
 }
+.smallBtn.secondary:hover,
 .btn.secondary:hover {
   outline: 2px solid var(--bright-violet-colour);
   color: var(--bright-purple-colour);
 }
 
+.smallBtn.transparent,
 .btn.transparent {
   background-color: transparent;
   border: none;
   color: var(--bright-purple-colour);
 }
+.smallBtn.transparent:hover,
 .btn.transparent:hover {
   background-color: var(--violet-colour);
 }
