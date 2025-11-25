@@ -144,13 +144,13 @@ const newsBtn = {
 	<div class="section-row image-right">
 		<div class="row-column text">
 			<h2>{{tutorSect.title}}</h2>
-			<b>Join our team of tutors and enjoy the benefits that come with working with Give and Grow, including:</b>
+			<p><b>Join our team of tutors and enjoy the benefits that come with working with Give and Grow, including:</b></p>
 			<ul class="list-bullet">
 				{%for point in tutorSect.bulletPoints%}
 				<li>{{ point | safe }}</li>
 				{%endfor%}
 			</ul>
-			<b>If you are interested in being a part of our mission, please reach out to <a class="inline" href="mailto:Give.and.grow.cic@gmail.com">Give.and.grow.cic@gmail.com</a></b>
+			<p><b>If you are interested in being a part of our mission, please reach out to <a class="inline" href="mailto:Give.and.grow.cic@gmail.com">Give.and.grow.cic@gmail.com</a></b></p>
 			<div class="btn-row-inline">
 			{% for btn in tutorBtns %}
 				<a class="btn {{btn.btnType}}" href="{{btn.btnLink}}">{{btn.btnText}}</a>
@@ -168,7 +168,7 @@ const newsBtn = {
 		</div>
 		<div class="row-column text">
 			<h2>{{studentSect.title}}</h2>
-			<b>Give a little and grow a <i>lot</i> with other students. When you study with us, you enjoy the following benefits:</b>
+			<p><b>Give a little and grow a <i>lot</i> with other students. When you study with us, you enjoy the following benefits:</b></p>
 			<ul class="list-bullet">
 				{%for point in studentSect.bulletPoints%}
 				<li>{{point}}</li>

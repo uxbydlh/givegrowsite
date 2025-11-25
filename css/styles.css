@@ -424,6 +424,14 @@ section.violet {
   flex-wrap: wrap-reverse;
 }
 
+.section-row .row-column.text{
+  padding-right: 4rem;
+}
+
+.section-row.image-right .row-column.text{
+  padding-left: 4rem;
+}
+
 /*Column within a row*/
 .row-column {
   display: flex;
@@ -477,6 +485,26 @@ section.violet {
   justify-content: center;
   align-self: center;
 }
+
+/*Row Formatting for mobile*/
+  @media screen and (max-width: 900px) {
+
+  .section-row .row-column.text{
+    padding-right: 0px;
+  }
+
+  .section-row.image-right .row-column.text{
+    padding-left: 0px;
+  }
+
+  /*Column within a row*/
+
+  .row-column.text {
+    align-items: center;
+  }
+
+}
+
 
 
 /*#endregion Sections*/
@@ -1348,6 +1376,7 @@ article p {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 0.333fr));
   gap: 24px;
+  justify-content: center;
 }
 
 .tutor-card {
@@ -1386,6 +1415,7 @@ article p {
   flex-direction: row;
   gap: 12px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .tutor-card li {
