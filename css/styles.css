@@ -643,6 +643,7 @@ ol {
 }
 
 ul.list-bullet {
+  list-style: inside;
   list-style-type: disc;
 }
 
