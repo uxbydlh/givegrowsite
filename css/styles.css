@@ -759,7 +759,8 @@ picture:has(.divider-hr){
 }
 
 .nav__logo picture,
-.nav__logo picture img {
+.nav__logo picture img,
+.nav__logo img {
   height: 100%;
   width: auto;
 }
