@@ -132,7 +132,7 @@ answer: `
 					<div>
 						<label for="{{contact.type}}"><h3>{{contact.type}}</h3></label>
 						{% if contact.link %}
-						<a class="transparent smallBtn" target="_blank" rel="noopener noreferrer">{{contact.info}}<i class="ri-arrow-right-line"></i></a>
+						<a class="transparent smallBtn" href="{{contact.link}}" target="_blank" rel="noopener noreferrer">{{contact.info}}<i class="ri-arrow-right-line"></i></a>
 						{% else %}
 						<p id="{{contact.type}}">{{contact.info}}</p>
 						{% endif %}
