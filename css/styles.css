@@ -487,22 +487,33 @@ section.violet {
 }
 
 /*Row Formatting for mobile*/
-  @media screen and (max-width: 900px) {
+  @media screen and (max-width: 1200px) {
+    
+    /*Stacking rows properly*/
+    .section-row {
+      flex-direction: column;
+    } 
 
-  .section-row .row-column.text{
-    padding-right: 0px;
-  }
+    .section-row.image-right {
+      flex-direction: column-reverse;
+    }
+    .section-row .row-column.text{
+      padding-right: 0px;
+    }
 
-  .section-row.image-right .row-column.text{
-    padding-left: 0px;
-  }
+    .section-row.image-right .row-column.text{
+      padding-left: 0px;
+    }
 
-  /*Column within a row*/
+    /*Column within a row*/
 
-  .row-column.text {
-    align-items: center;
-  }
+    .row-column.text {
+      align-items: center;
+    }
 
+    .row-column.text h2 {
+      text-align: center;
+    }
 }
 
 
@@ -1422,6 +1433,7 @@ article p {
   padding: 4px 8px;
   border-radius: 24px;
   background-color: var(--pink-colour);
+  text-align: center;
 }
 
 .tutor-card li i {
