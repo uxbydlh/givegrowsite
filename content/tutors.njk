@@ -43,6 +43,13 @@ const modelCards = [
 		altTxt: ""
 	}	
 ];
+
+const tutorJob = {
+	photo: "../assets/images/tutors/Potential-Volunteer.png",
+	name: "You?",
+	subjects: ["Maths", "English", "Biology", "Psychology"],
+	link: "https://www.linkedin.com/jobs/view/4335881362"
+};
 ---
 
 <section class="centre">
@@ -82,7 +89,7 @@ const modelCards = [
 	<h1>Meet Our Tutors</h1>
 	<p>Meet our dedicated team of volunteer tutors who are passionate about teaching and learning</p>
 	<ul class="tutor-list">
-		{%set tutorList = tutors | shuffle %}
+		<!--{%set tutorList = tutors | shuffle %}
 		{% for tutor in tutorList.slice(0,4) %}
 			<li class="tutor-card">
 				<div class="tutor-photo">
@@ -95,13 +102,22 @@ const modelCards = [
 					{% endfor %}
 				</ul>
 			</li>
-		{% endfor %}
+		{% endfor %} TEMPORARY REMOVAL -->
+		<li class="tutor-card">
+				<div class="tutor-photo">
+					<img src="../assets/images/tutors/Potential-Volunteer.png" alt="Drawing of a blank, question-marked face representing a potential volunteer - you perhaps?"/>
+				</div>
+				<p class="tutor-name">{{tutorJob.name}}</p>
+				<ul>
+					{% for subject in tutorJob.subjects %}
+					<li>{{subject}}</li>
+					{% endfor %}
+				</ul>
+				<a class="btn primary" href="{{tutorJob.link}}">Apply Now</a>
+		</li>
 	</ul>
 	<div class="section-row">
 		<a class="btn primary" href="{{'/tutors/all-tutors/' | toAbsoluteUrl}}"> View More Tutors </a>
 		<a class="btn secondary" href="{{'/tutors/become-a-tutor/' | toAbsoluteUrl}}">Become a Volunteer Tutor</a>
 	</div>
 </section>
-
-{#TODO: Add links to or embeds of tutor sign-up forms #}
-{#TODO: Remove segments unsuitable for release such as testimonials and sub-pages and meet the tutors section #}
