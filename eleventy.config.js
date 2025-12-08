@@ -19,7 +19,7 @@ import pluginPDFembed from "eleventy-plugin-pdfembed";
 //Ensure urls are converted to use site base (for images, navigation, etc.)
 import metadata from "./_data/metadata.js";
 const toAbsoluteUrl = (url) => {
-	return new URL (url, metadata.devUrl).href;
+	return new URL (url, metadata.url).href;
 }
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
