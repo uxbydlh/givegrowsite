@@ -1,4 +1,4 @@
-_site/
+#_site/
 node_modules/
 .cache
 
@@ -22,7 +22,7 @@ api-docs/
 .idea
 
 # Ignore eleventy output when doing manual tests
-_site/
+#_site/
 
 # Ignore test files
 .cache
