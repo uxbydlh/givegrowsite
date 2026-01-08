@@ -22,7 +22,8 @@ api-docs/
 .idea
 
 # Ignore eleventy output when doing manual tests
-#_site/
+_site/
+build/
 
 # Ignore test files
 .cache
