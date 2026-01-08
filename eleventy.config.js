@@ -40,6 +40,7 @@ export default async function(eleventyConfig) {
 		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl")
 		.addPassthroughCopy("js")
 		.addPassthroughCopy("./assets/images/about/volunteers")
+		.addPassthroughCopy("./assets/images/logo/")
 
 	// Run Eleventy when these files change:
 	// https://www.11ty.dev/docs/watch-serve/#add-your-own-watch-targets
@@ -104,11 +105,11 @@ export default async function(eleventyConfig) {
 
 	// Image optimization: https://www.11ty.dev/docs/plugins/image/#eleventy-transform
 	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+		urlPath: "/img/built/",
+		outputDir: "_site/.@11ty/img/",
 		// Output formats for each image.
 		formats: ["avif", "webp", "svg", "auto"],
-
 		// widths: ["auto"],
-
 		failOnError: false,
 		htmlOptions: {
 			imgAttributes: {
